@@ -1,0 +1,2 @@
+c42748225180235bdd4ba10f8c4575b54beb8d5b26a5303bb3051026a0fe4e53  sherpa-onnx-v2.0.3-linux-aarch64-shared-cpu.tar.bz2
+81a46251dd90da4122f4b9ceb4433f836fbc79ee1eddffca7c09033af81a1939  onnxruntime-linux-aarch64-1.32.0.tgz

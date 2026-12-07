@@ -1,0 +1,2 @@
+prebuilt/*
+!prebuilt/SHA256SUMS.txt
