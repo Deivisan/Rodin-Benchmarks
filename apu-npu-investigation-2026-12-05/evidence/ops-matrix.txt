@@ -1,0 +1,43 @@
+== Matriz de operações
+Ordem das colunas: mtk-dsp_shim  mtk-mdla_shim  mtk-neuron_shim  nnapi-reference
+1 = getSupportedOperationsForDevices retornou true; 0 = false.
+
+ATENÇÃO: a coluna mtk-mdla retorna 0 até para FULLY_CONNECTED int8, que executa de fato
+(ver benchmarks). A consulta é inconsistente para esse device; validar por execução.
+
+FC:        0 0 1 1
+ADD:       1 0 1 1
+MUL:       1 0 1 1
+SUB:       0 0 1 1
+DIV:       0 0 1 1
+MAXIMUM:   0 0 1 1
+POW:       0 0 0 1
+SOFTMAX:   1 0 1 1
+RESHAPE:   1 0 1 1
+TRANSPOSE: 1 0 1 1
+SLICE:     1 0 1 1
+PAD:       0 0 1 1
+CONV2D:    0 0 1 1
+DWCONV:    0 0 1 1
+MAXPOOL:   0 0 1 1
+LOGISTIC:  0 0 1 1
+TANH:      1 0 1 1
+RELU:      0 0 1 1
+EXP:       1 0 1 1
+SQRT:      0 0 1 1
+LOG:       0 0 0 1
+NEG:       0 0 1 1
+ABS:       0 0 1 1
+
+== Reteste com assinaturas corrigidas (CONCAT/MEAN/GATHER/STRIDED_SLICE)
+CONCAT:        1 0 1 1
+MEAN:          0 0 1 1
+GATHER:        1 0 1 1
+STRIDED_SLICE: 1 0 1 1
+
+== Inconclusivo (modelo de teste rejeitado no Model_finish; repetir com header atual)
+BATCH_MATMUL: BUILD_FAIL
+SELECT:       BUILD_FAIL
+
+Observação: a primeira tentativa de MEAN/GATHER/BMM usou assinatura antiga e falhou na
+construção do modelo; os valores acima vêm do reteste com a assinatura correta.

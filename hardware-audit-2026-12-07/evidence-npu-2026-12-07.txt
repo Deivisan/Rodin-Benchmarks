@@ -1,0 +1,94 @@
+=== NPU services ===
+45	android.hardware.neuralnetworks.IDevice/mtk-dsp_shim: [android.hardware.neuralnetworks.IDevice]
+46	android.hardware.neuralnetworks.IDevice/mtk-mdla_shim: [android.hardware.neuralnetworks.IDevice]
+47	android.hardware.neuralnetworks.IDevice/mtk-neuron_shim: [android.hardware.neuralnetworks.IDevice]
+362	vendor.mediatek.hardware.apuware.apusys.INeuronApusys/default: [vendor.mediatek.hardware.apuware.apusys.INeuronApusys]
+363	vendor.mediatek.hardware.apuware.utils.IApuwareUtils/default: [vendor.mediatek.hardware.apuware.utils.IApuwareUtils]
+=== vintf manifests ===
+/vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml:        <name>android.hardware.neuralnetworks</name>
+/vendor/etc/vintf/manifest/manifest_apuware_apusys_aidl.xml:        <name>vendor.mediatek.hardware.apuware.apusys</name>
+/vendor/etc/vintf/manifest/manifest_apuware_utils_aidl.xml:        <name>vendor.mediatek.hardware.apuware.utils</name>
+/vendor/etc/vintf/manifest/manifest_apuware_utils_aidl.xml:            <name>IApuwareUtils</name>
+=== libs neuron/apu/mvpu/mdla ===
+/vendor/lib64/APUWareApusysAidlServer.so
+/vendor/lib64/APUWareUtilsAidlServer.so
+/vendor/lib64/libapu_mdw.so
+/vendor/lib64/libapu_mdw_batch.so
+/vendor/lib64/libapudcutils.so
+/vendor/lib64/libapusys.so
+/vendor/lib64/libmdla_ut.so
+/vendor/lib64/libmvpu_cic_ci_compiler.so
+/vendor/lib64/libmvpu_cic_ci_compiler_25.so
+/vendor/lib64/libmvpu_clc_14_cl_compiler_25.so
+/vendor/lib64/libmvpu_clc_14_cl_compiler_data_25.so
+/vendor/lib64/libmvpu_clc_14_cl_compiler_op_data_25.so
+/vendor/lib64/libmvpu_clc_14_mvpu_debuginfo_25.so
+/vendor/lib64/libmvpu_clc_14_mvpu_elf_25.so
+/vendor/lib64/libmvpu_clc_14_mvpu_isa_25.so
+/vendor/lib64/libmvpu_clc_14_mvpu_utility_25.so
+/vendor/lib64/libmvpu_clc_cl_compiler.so
+/vendor/lib64/libmvpu_clc_mvpu_debuginfo.so
+/vendor/lib64/libmvpu_clc_mvpu_elf.so
+/vendor/lib64/libmvpu_clc_mvpu_utility.so
+/vendor/lib64/libmvpu_clc_vpu_isa.so
+/vendor/lib64/libmvpu_config.so
+/vendor/lib64/libmvpu_config_data.so
+/vendor/lib64/libmvpu_engine.so
+/vendor/lib64/libmvpu_engine_25.so
+/vendor/lib64/libmvpu_engine_25_pub.so
+/vendor/lib64/libmvpu_engine_pub.so
+/vendor/lib64/libmvpu_pattern.so
+/vendor/lib64/libmvpu_pattern_25.so
+/vendor/lib64/libmvpu_pattern_25_pub.so
+/vendor/lib64/libmvpu_pattern_pub.so
+/vendor/lib64/libmvpu_runtime.so
+/vendor/lib64/libmvpu_runtime_25.so
+/vendor/lib64/libmvpu_runtime_25_pub.so
+/vendor/lib64/libmvpu_runtime_builtin.so
+/vendor/lib64/libmvpu_runtime_builtin_25.so
+/vendor/lib64/libmvpu_runtime_pub.so
+/vendor/lib64/libmvpu_wrapper.so
+/vendor/lib64/libmvpuop25_mtk_cv.so
+/vendor/lib64/libmvpuop25_mtk_nn.so
+/vendor/lib64/libmvpuop_mtk_cv.so
+/vendor/lib64/libmvpuop_mtk_nn.so
+/vendor/lib64/libneuron_adapter_mgvi.so
+/vendor/lib64/libneuron_graph_delegate.mtk.so
+/vendor/lib64/libneuron_runtime.8.so
+/vendor/lib64/libneuron_runtime.so
+/vendor/lib64/libneuron_wrapper.so
+/vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so
+/vendor/lib64/libtflite_mtk.so
+/vendor/lib64/mt6899/libapudcutils.so
+/vendor/lib64/mt6899/libmdla_ut.so
+/vendor/lib64/mt6899/libneuron_adapter_mgvi.so
+/vendor/lib64/mt6899/libneuron_runtime.8.so
+/vendor/lib64/mt6899/libneuron_runtime.so
+/vendor/lib64/mt6899/libneuron_wrapper.so
+/vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
+/vendor/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
+/vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
+=== sizes ===
+-rw-r--r-- 1 root root 164K Dec 31  2008 /vendor/lib64/libapu_mdw.so
+-rw-r--r-- 1 root root 9.8M Dec 31  2008 /vendor/lib64/mt6899/libneuron_adapter_mgvi.so
+-rw-r--r-- 1 root root 2.1M Dec 31  2008 /vendor/lib64/mt6899/libneuron_runtime.8.so
+-rw-r--r-- 1 root root 2.1M Dec 31  2008 /vendor/lib64/mt6899/libneuron_runtime.so
+-rw-r--r-- 1 root root 195K Dec 31  2008 /vendor/lib64/mt6899/libneuron_wrapper.so
+-rw-r--r-- 1 root root 148K Dec 31  2008 /vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
+-rw-r--r-- 1 root root  84K Dec 31  2008 /vendor/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
+-rw-r--r-- 1 root root 118K Dec 31  2008 /vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
+=== partitions apu ===
+lrwxrwxrwx 1 root root 16 Dec  6 21:53 /dev/block/by-name/apusys_a -> /dev/block/sdc34
+lrwxrwxrwx 1 root root 16 Dec  6 21:53 /dev/block/by-name/apusys_b -> /dev/block/sdc67
+lrwxrwxrwx 1 root root 16 Dec  6 21:53 /dev/block/by-name/mvpu_algo_a -> /dev/block/sdc35
+lrwxrwxrwx 1 root root 16 Dec  6 21:53 /dev/block/by-name/mvpu_algo_b -> /dev/block/sdc68
+=== nnapi apex lib ===
+-rw-r--r-- 1 alarm alarm 4.7M Dec 31  1969 /apex/com.android.neuralnetworks/lib64/libneuralnetworks.so
+=== probes anteriores ===
+-rwxr-xr-x 1 deivi deivi 6.0K Dec  5 00:11 /home/deivi/ai/sdk/apuprobe/enum
+-rw-r--r-- 1 deivi deivi 6.7K Dec  5 00:09 /home/deivi/ai/sdk/apuprobe/fc5.c
+-rwxr-xr-x 1 deivi deivi  13K Dec  5 00:09 /home/deivi/ai/sdk/apuprobe/fc5_1
+-rwxr-xr-x 1 deivi deivi  13K Dec  5 00:09 /home/deivi/ai/sdk/apuprobe/fc5_2
+-rwxr-xr-x 1 deivi deivi  13K Dec  5 00:09 /home/deivi/ai/sdk/apuprobe/fc5_3
+/home/deivi/ai/sdk/apuprobe/enum:  ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, BuildID[sha1]=d079ea4ab5bc22e0f5fd9535cb05076472645fb5, not stripped
+/home/deivi/ai/sdk/apuprobe/fc5_1: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, BuildID[sha1]=4638adcae6f0cf8450be737fe275d6f8e158a02b, not stripped

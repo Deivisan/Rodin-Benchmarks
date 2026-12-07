@@ -1,0 +1,57 @@
+== manifests
+-- /vendor/etc/vintf/manifest/manifest_apuware_apusys_aidl.xml
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.apuware.apusys</name>
+        <version>5</version>
+        <interface>
+            <name>INeuronApusys</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+-- /vendor/etc/vintf/manifest/manifest_apuware_utils_aidl.xml
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.apuware.utils</name>
+        <version>1</version>
+        <interface>
+            <name>IApuwareUtils</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+-- /vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.neuralnetworks</name>
+        <version>4</version>
+        <fqname>IDevice/mtk-dsp_shim</fqname>
+        <fqname>IDevice/mtk-mdla_shim</fqname>
+        <fqname>IDevice/mtk-neuron_shim</fqname>
+    </hal>
+</manifest>
+== init rc
+service neuralnetworks_hal_service_shim_mtk /vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
+    class hal
+    user system
+    group system
+    group system readproc
+    task_profiles NNApiHALPerformance
+    disabled
+
+on post-fs-data
+    mkdir /data/vendor/nn 0775 system system
+
+on post-fs-data
+    mkdir /data/vendor/nn/debug_plus 0775 system system
+
+on property:ro.vendor.mtk_nn_baseline_support=1
+    start neuralnetworks_hal_service_shim_mtk
+== service list
+58	android.hardware.neuralnetworks.IDevice/mtk-dsp_shim: [android.hardware.neuralnetworks.IDevice]
+59	android.hardware.neuralnetworks.IDevice/mtk-mdla_shim: [android.hardware.neuralnetworks.IDevice]
+60	android.hardware.neuralnetworks.IDevice/mtk-neuron_shim: [android.hardware.neuralnetworks.IDevice]
+458	vendor.mediatek.hardware.apuware.apusys.INeuronApusys/default: [vendor.mediatek.hardware.apuware.apusys.INeuronApusys]
+459	vendor.mediatek.hardware.apuware.utils.IApuwareUtils/default: [vendor.mediatek.hardware.apuware.utils.IApuwareUtils]
+== pids

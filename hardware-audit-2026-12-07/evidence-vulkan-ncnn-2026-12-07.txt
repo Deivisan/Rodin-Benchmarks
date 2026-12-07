@@ -1,0 +1,49 @@
+antes cpu-big=64320 gpu-devfreq=26000000
+=== benchncnn help ===
+Usage: benchncnn [loop count] [num threads] [powersave] [gpu device] [cooling down] [(key=value)...]
+  param=model.param
+  shape=[227,227,3],...
+rc=0
+=== benchncnn vulkan 1 loop 4 threads gpu0 ===
+loop_count = 1
+num_threads = 4
+powersave = 0
+gpu_device = 0
+cooling_down = 0
+          squeezenet  min =    3.92  max =    3.92  avg =    3.92
+     squeezenet_int8  min =    2.60  max =    2.60  avg =    2.60
+           mobilenet  min =    5.46  max =    5.46  avg =    5.46
+      mobilenet_int8  min =    3.17  max =    3.17  avg =    3.17
+        mobilenet_v2  min =    3.91  max =    3.91  avg =    3.91
+        mobilenet_v3  min =    3.90  max =    3.90  avg =    3.90
+          shufflenet  min =    2.78  max =    2.78  avg =    2.78
+       shufflenet_v2  min =    2.60  max =    2.60  avg =    2.60
+             mnasnet  min =    4.17  max =    4.17  avg =    4.17
+     proxylessnasnet  min =    4.44  max =    4.44  avg =    4.44
+     efficientnet_b0  min =    7.33  max =    7.33  avg =    7.33
+   efficientnetv2_b0  min =    8.28  max =    8.28  avg =    8.28
+        regnety_400m  min =    5.71  max =    5.71  avg =    5.71
+           blazeface  min =    1.04  max =    1.04  avg =    1.04
+           googlenet  min =   12.92  max =   12.92  avg =   12.92
+      googlenet_int8  min =   10.18  max =   10.18  avg =   10.18
+            resnet18  min =    8.65  max =    8.65  avg =    8.65
+       resnet18_int8  min =    4.68  max =    4.68  avg =    4.68
+             alexnet  min =   10.44  max =   10.44  avg =   10.44
+               vgg16  min =   54.84  max =   54.84  avg =   54.84
+          vgg16_int8  min =   50.72  max =   50.72  avg =   50.72
+            resnet50  min =   26.48  max =   26.48  avg =   26.48
+       resnet50_int8  min =   21.22  max =   21.22  avg =   21.22
+      squeezenet_ssd  min =   11.71  max =   11.71  avg =   11.71
+ squeezenet_ssd_int8  min =    9.16  max =    9.16  avg =    9.16
+       mobilenet_ssd  min =   13.17  max =   13.17  avg =   13.17
+  mobilenet_ssd_int8  min =    6.73  max =    6.73  avg =    6.73
+      mobilenet_yolo  min =   19.81  max =   19.81  avg =   19.81
+  mobilenetv2_yolov3  min =   11.01  max =   11.01  avg =   11.01
+         yolov4-tiny  min =   30.79  max =   30.79  avg =   30.79
+           nanodet_m  min =    6.69  max =    6.69  avg =    6.69
+    yolo-fastest-1.1  min =    3.24  max =    3.24  avg =    3.24
+      yolo-fastestv2  min =    2.62  max =    2.62  avg =    2.62
+  vision_transformer  min =  184.90  max =  184.90  avg =  184.90
+          FastestDet  min =    1.85  max =    1.85  avg =    1.85
+rc=0
+depois cpu-big=79967 gpu-devfreq=26000000

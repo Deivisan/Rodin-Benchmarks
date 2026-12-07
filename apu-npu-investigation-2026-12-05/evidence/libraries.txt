@@ -1,0 +1,108 @@
+== key libs (size bytes)
+20 /vendor/lib64/libmdla_ut.so
+23 /vendor/lib64/libapudcutils.so
+27 /vendor/lib64/libneuron_runtime.so
+27 /vendor/lib64/libneuron_wrapper.so
+29 /vendor/lib64/libneuron_runtime.8.so
+32 /vendor/lib64/libneuron_adapter_mgvi.so
+50 /vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so
+35192 /vendor/lib64/libapu_mdw_batch.so
+36080 /vendor/lib64/libapusys.so
+56976 /vendor/lib64/libmvpu_config_data.so
+85360 /vendor/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
+118440 /vendor/lib64/APUWareApusysAidlServer.so
+120008 /vendor/lib64/APUWareUtilsAidlServer.so
+120456 /vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
+133496 /vendor/lib64/libmvpu_runtime_builtin_25.so
+133568 /vendor/lib64/libmvpu_runtime_builtin.so
+135296 /vendor/lib64/mt6899/libapudcutils.so
+138376 /vendor/lib64/libmvpu_cic_ci_compiler_25.so
+138448 /vendor/lib64/libmvpu_cic_ci_compiler.so
+151512 /vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
+167376 /vendor/lib64/libapu_mdw.so
+199096 /vendor/lib64/libmvpu_config.so
+199272 /vendor/lib64/mt6899/libneuron_wrapper.so
+199368 /vendor/lib64/libmvpu_wrapper.so
+200328 /vendor/lib64/libmvpu_clc_14_mvpu_debuginfo_25.so
+200408 /vendor/lib64/libmvpu_clc_mvpu_debuginfo.so
+201664 /vendor/lib64/libmvpu_clc_mvpu_utility.so
+202600 /vendor/lib64/libmvpu_clc_mvpu_elf.so
+202944 /vendor/lib64/libmvpu_clc_14_mvpu_utility_25.so
+268640 /vendor/lib64/libmvpu_clc_14_mvpu_elf_25.so
+300568 /vendor/lib64/libneuron_graph_delegate.mtk.so
+398704 /vendor/lib64/libmvpu_engine.so
+398704 /vendor/lib64/libmvpu_engine_pub.so
+398856 /vendor/lib64/libmvpu_engine_25.so
+398856 /vendor/lib64/libmvpu_engine_25_pub.so
+470008 /vendor/lib64/libmvpu_pattern_25_pub.so
+470016 /vendor/lib64/libmvpu_pattern_25.so
+526920 /vendor/lib64/libmvpu_clc_14_cl_compiler_op_data_25.so
+734296 /vendor/lib64/libmvpu_pattern.so
+734296 /vendor/lib64/libmvpu_pattern_pub.so
+1667608 /vendor/lib64/libmvpu_runtime_pub.so
+1667672 /vendor/lib64/libmvpu_runtime.so
+1678184 /vendor/lib64/libmvpu_runtime_25_pub.so
+1678368 /vendor/lib64/libmvpu_runtime_25.so
+2114464 /vendor/lib64/mt6899/libneuron_runtime.8.so
+2133304 /vendor/lib64/mt6899/libneuralnetworks_sl_driver_mtk_prebuilt.so
+2176384 /vendor/lib64/mt6899/libneuron_runtime.so
+2217824 /vendor/lib64/mt6899/libmdla_ut.so
+4950184 /vendor/lib64/libmvpu_clc_vpu_isa.so
+5831808 /vendor/lib64/libmvpu_clc_14_mvpu_isa_25.so
+10240176 /vendor/lib64/mt6899/libneuron_adapter_mgvi.so
+13750968 /odm/lib64/libportrait_repair_apu.so
+15141424 /vendor/lib64/libmvpu_clc_14_cl_compiler_data_25.so
+17254312 /vendor/lib64/libmvpuop25_mtk_nn.so
+18904968 /vendor/lib64/libmvpuop_mtk_nn.so
+29619312 /vendor/lib64/libmvpuop25_mtk_cv.so
+32946184 /vendor/lib64/libmvpuop_mtk_cv.so
+58364120 /vendor/lib64/libmvpu_clc_cl_compiler.so
+71160808 /vendor/lib64/libmvpu_clc_14_cl_compiler_25.so
+== libapu_mdw exports
+_ZN10ApuMdw_2_012apusysCmd_v112createSubCmdE18apusys_device_type
+_ZN10ApuMdw_2_012apusysCmd_v13runEv
+_ZN10ApuMdw_2_012apusysCmd_v14waitEv
+_ZN10ApuMdw_2_012apusysCmd_v15buildEv
+_ZN10ApuMdw_2_012apusysCmd_v18runAsyncEv
+_ZN10ApuMdw_2_012apusysCmd_v18runFenceEim
+_ZN10ApuMdw_2_012apusysCmd_v1C1EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v1C2EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v1D0Ev
+_ZN10ApuMdw_2_012apusysCmd_v1D1Ev
+_ZN10ApuMdw_2_012apusysCmd_v1D2Ev
+_ZN10ApuMdw_2_012apusysCmd_v210getRunInfoE23apusys_cmd_runinfo_type
+_ZN10ApuMdw_2_012apusysCmd_v212createSubCmdE18apusys_device_type
+_ZN10ApuMdw_2_012apusysCmd_v218getSubCmdExecInfosEjRNS_20mdw_subcmd_exec_infoE
+_ZN10ApuMdw_2_012apusysCmd_v23runEv
+_ZN10ApuMdw_2_012apusysCmd_v24waitEv
+_ZN10ApuMdw_2_012apusysCmd_v25buildEv
+_ZN10ApuMdw_2_012apusysCmd_v26submitEim
+_ZN10ApuMdw_2_012apusysCmd_v27releaseEv
+_ZN10ApuMdw_2_012apusysCmd_v28runAsyncEv
+_ZN10ApuMdw_2_012apusysCmd_v28runFenceEim
+_ZN10ApuMdw_2_012apusysCmd_v29constructEv
+_ZN10ApuMdw_2_012apusysCmd_v2C1EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v2C2EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v2D0Ev
+_ZN10ApuMdw_2_012apusysCmd_v2D1Ev
+_ZN10ApuMdw_2_012apusysCmd_v2D2Ev
+_ZN10ApuMdw_2_012apusysCmd_v312createSubCmdE18apusys_device_type
+_ZN10ApuMdw_2_012apusysCmd_v313runStaleAsyncEv
+_ZN10ApuMdw_2_012apusysCmd_v36submitEim
+_ZN10ApuMdw_2_012apusysCmd_v38runStaleEv
+_ZN10ApuMdw_2_012apusysCmd_v3C1EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v3C2EPNS_13apusysSessionE
+_ZN10ApuMdw_2_012apusysCmd_v3D0Ev
+_ZN10ApuMdw_2_012apusysCmd_v3D1Ev
+_ZN10ApuMdw_2_012apusysCmd_v3D2Ev
+_ZN10ApuMdw_2_012apusysCmd_v410getRunInfoE23apusys_cmd_runinfo_type
+_ZN10ApuMdw_2_012apusysCmd_v412createSubCmdE18apusys_device_type
+_ZN10ApuMdw_2_012apusysCmd_v418getSubCmdExecInfosEjRNS_20mdw_subcmd_exec_infoE
+_ZN10ApuMdw_2_012apusysCmd_v43runEv
+== NeuronAdapter version
+== graph delegate
+_ZZ50ANeuroPilotTFLiteWrapper_makeNeuronModelWithBufferPP11NeuronModelPKcmPjS4_S4_E2fn
+_ZGVZ50ANeuroPilotTFLiteWrapper_makeNeuronModelWithBufferPP11NeuronModelPKcmPjS4_S4_E2fn
+ANeuroPilotTFLite_createNeuronModelWithBuffer
+NeuronCompilation_create
+McvDelegate

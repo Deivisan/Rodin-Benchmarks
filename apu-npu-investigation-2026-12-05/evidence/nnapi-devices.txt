@@ -1,0 +1,14 @@
+== NNAPI device enumeration
+probe nativo (ELF aarch64, sem APK) via dlopen de
+/apex/com.android.neuralnetworks/lib64/libneuralnetworks.so
+
+getDeviceCount=4
+
+dev 0 name=mtk-dsp_shim     type=4  version=8.2.6  featureLevel=1000008
+dev 1 name=mtk-mdla_shim    type=4  version=8.2.6  featureLevel=1000008
+dev 2 name=mtk-neuron_shim  type=4  version=8.2.6  featureLevel=1000008
+dev 3 name=nnapi-reference  type=2  version=B.R4T3.44209e3-1da0bdd-1dae073  featureLevel=1000008
+
+type 4 = ANEURALNETWORKS_DEVICE_ACCELERATOR
+type 2 = ANEURALNETWORKS_DEVICE_CPU
+featureLevel 1000008 = feature level 8 (Android 16)

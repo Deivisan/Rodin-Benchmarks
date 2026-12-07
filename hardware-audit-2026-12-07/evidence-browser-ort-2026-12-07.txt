@@ -1,0 +1,19 @@
+=== chrome/webview ===
+package:com.google.android.webview
+package:com.google.android.overlay.googlewebview_gms
+package:com.android.chrome
+package:com.google.android.apps.chromecast.app
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 160.0.8195.6)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: -1
+  Number of relros started: 1
+  Number of relros finished: 1
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.google.android.webview, 160.0.8195.6)
+  WebView packages:
+    Valid package com.google.android.webview (versionName: 160.0.8195.6, versionCode: 819500613, targetSdkVersion: 37) is  installed/enabled for all users
+=== onnxruntime libs no sistema ===
+=== apps ASR? ===
+package:app.whisperian.client

@@ -1,0 +1,388 @@
+===== ottema/nemotron-3.5-asr-ptbr =====
+id=ottema/nemotron-3.5-asr-ptbr pipeline=automatic-speech-recognition library=nemo downloads=317 likes=1 lastModified=2026-07-29T00:11:32.000Z
+  .gitattributes
+  README.md
+  nemotron-3.5-asr-ptbr.nemo
+.gitattributes size=1582 type=file
+README.md size=9513 type=file
+nemotron-3.5-asr-ptbr.nemo size=2553098240 type=file
+===== ottema/nemotron-3.5-asr-ptbr-onnx-int4 =====
+id=ottema/nemotron-3.5-asr-ptbr-onnx-int4 pipeline=automatic-speech-recognition library=nemo downloads=82 likes=0 lastModified=2026-08-11T05:03:13.000Z
+  .gitattributes
+  README.md
+  audio_processor_config.json
+  decoder.onnx
+  decoder.onnx.data
+  encoder.onnx
+  encoder.onnx.data
+  genai_config.json
+  joint.onnx
+  joint.onnx.data
+  model_config.json
+  tokenizer.json
+  tokenizer_config.json
+  vocab.txt
+.gitattributes size=1679 type=file
+README.md size=4729 type=file
+audio_processor_config.json size=413 type=file
+decoder.onnx size=4417 type=file
+decoder.onnx.data size=59760640 type=file
+encoder.onnx size=1248467 type=file
+encoder.onnx.data size=681652224 type=file
+genai_config.json size=1892 type=file
+joint.onnx size=1796 type=file
+joint.onnx.data size=37822592 type=file
+model_config.json size=365 type=file
+tokenizer.json size=642525 type=file
+tokenizer_config.json size=183 type=file
+vocab.txt size=64024 type=file
+===== ottema/nemotron-3.5-asr-ptbr-webgpu =====
+id=null pipeline=null library=null downloads=null likes=null lastModified=null
+jq: error (at <stdin>:0): Cannot index string with string ("type")
+=== status webgpu repo ===
+401
+=== README onnx-int4 ===
+---
+license: openmdw-1.1
+base_model: ottema/nemotron-3.5-asr-ptbr
+library_name: nemo
+pipeline_tag: automatic-speech-recognition
+language:
+  - pt
+tags:
+  - nemo
+  - onnx
+  - asr
+  - speech-recognition
+  - pt-BR
+  - brazilian-portuguese
+  - fastconformer
+  - rnnt
+  - streaming-asr
+  - webgpu
+  - onnxruntime-web
+  - onnxruntime
+  - browser
+  - nemotron
+  - int4
+  - edge-ai
+---
+
+# Nemotron 3.5 ASR PT-BR — ONNX INT4 (WebGPU)
+
+**Demo ao vivo (no seu navegador, sem servidor): [ottema/nemotron-3.5-asr-ptbr-webgpu](https://huggingface.co/spaces/ottema/nemotron-3.5-asr-ptbr-webgpu)**
+
+**Runs entirely in the browser using WebGPU — no audio is uploaded to a server.**
+
+**Português brasileiro, 100% no navegador.** Encoder INT4 (MatMulNBits, block 32, simétrico) + decoder/joint FP, exportados do checkpoint [`ottema/nemotron-3.5-asr-ptbr`](https://huggingface.co/ottema/nemotron-3.5-asr-ptbr) e compatíveis com o contrato ONNX do runtime [`nemotron-asr-webgpu`](https://github.com/khawjaahmad/nemotron-asr-webgpu) (onnxruntime-web + WebGPU). O áudio nunca sai do dispositivo.
+
+*Brazilian Portuguese ASR running entirely in the browser via ONNX Runtime Web + WebGPU. INT4 weight-only quantized encoder (block-wise MatMulNBits), FP decoder/joint, cache-aware streaming at 560 ms chunks. No audio leaves the device.*
+
+## Artefatos
+
+| Arquivo | Tamanho | Execução |
+|---|---|---|
+| `encoder.onnx` + `encoder.onnx.data` | 650 MiB | WebGPU (INT4 b32 sym, 219 MatMulNBits) |
+| `decoder.onnx` + `decoder.onnx.data` | 57 MiB | WASM/CPU (LSTM 2×640) |
+| `joint.onnx` + `joint.onnx.data` | 36 MiB | WASM/CPU |
+| `vocab.txt`, `tokenizer.json` | — | 13088 tokens (blank = 13087) |
+
+Contrato do encoder (chunk 560 ms): inputs `audio_signal [1,65,128]`, `length`, `cache_last_channel [1,24,56,1024]`, `cache_last_time [1,24,1024,8]`, `cache_last_channel_len`, `lang_id` (pt-BR = **12**) → outputs `outputs [1,7,1024]`, `encoded_lengths`, `cache_*_next`. Idêntico ao de [`onnx-community/nemotron-3.5-asr-streaming-0.6b-onnx-int4`](https://huggingface.co/onnx-community/nemotron-3.5-asr-streaming-0.6b-onnx-int4).
+
+## Resultados (FLEURS pt-BR test, 100 amostras, WER normalizado)
+
+| Modelo | WER | Δ vs NeMo |
+|---|---|---|
+| NeMo FP32 offline (referência) | 11.18% | — |
+| ONNX FP32 streaming | ~11.2% | ≈ 0 |
+| **ONNX INT4 b32 sym streaming (este repo)** | **11.85%** | **+0.67pp** |
+| NVIDIA base multilíngue zero-shot FP (card Ottema) | 13.86% | — |
+
+O INT4 PT-BR preserva praticamente todo o ganho do fine-tuning e continua ~2pp melhor que o modelo base multilíngue em FP.
+
+## Estudo de quantização (mesma avaliação)
+
+| Config | WER | Δ | Tamanho encoder |
+|---|---|---|---|
+| INT4 block 128, assimétrico | 12.91% | +1.72pp | 577 MiB |
+| INT4 block 32, assimétrico | 11.98% | +0.80pp | 628 MiB |
+| **INT4 block 32, simétrico** | **11.85%** | **+0.67pp** | **621 MiB** |
+
+A ablação por camadas (manter layers 0–1 e/ou 22–23 em FP32) mostrou degradação **distribuída** pelo encoder — excluir 4 layers + prompt kernel recuperava apenas 0,63pp por +260 MiB. A escolha de esquema (block size + simetria) foi responsável por ~1pp de WER sem custo de tamanho.
+
+## Uso no navegador
+
+Runtime de referência: [`nemotron-asr-webgpu`](https://github.com/khawjaahmad/nemotron-asr-webgpu) — basta apontar `CONFIG.BASE` (em `src/shared.js`) para este repo:
+
+```javascript
+BASE: "https://huggingface.co/ottema/nemotron-3.5-asr-ptbr-onnx-int4/resolve/main/",
+```
+
+e usar `lang_id = 12` (pt-BR). Modos File / Record / Live (streaming com VAD). Requer browser com WebGPU (Chrome/Edge desktop, Chrome Android, Safari 18+); fallback WASM/CPU funciona, mais lento. Os pesos são baixados uma vez e persistidos via Cache API.
+
+Validado em: desktop (WebGPU e WASM) e Redmi Note 14 Pro (Chrome Android, WebGPU) com streaming de voz em tempo real.
+
+## Exportação e validação
+
+Pipeline `.nemo → ONNX → INT4` com gates numéricos em cada etapa:
+
+1. **Exportação**: wrapper sobre `cache_aware_stream_step()` do NeMo 2.8.0rc0 + prompt de idioma pós-encoder (one-hot 128 → `prompt_kernel` MLP 1152→2048→1024)
+2. **Gate FP32**: cosine > 0.9999 entre PyTorch e ONNX em todos os tensores (encoder, decoder, joint)
+3. **Gate streaming**: chunks de 560 ms encadeados vs offline — ΔWER ≈ 0 (11.99% vs 11.18% em 20 amostras)
+4. **Quantização**: `MatMulNBitsQuantizer` (RTN), block 32, simétrico, apenas MatMuls do encoder
+
+## Licença
+
+[OpenMDW-1.1](https://openmdw.ai/license/1-1/), herdada do checkpoint base. Modelo original © NVIDIA; fine-tuning PT-BR e exportação ONNX por **Ottema AI**. ONNX export de referência pela Hugging Face `onnx-community`; runtime web por `khawjaahmad/nemotron-asr-webgpu`.
+
+=== model_config.json ===
+{
+    "type": "onnxmodel",
+    "config": {
+        "model_path": "/datadisks/disk2/nebanfic/multilingual_onnx_int4_v3",
+        "onnx_file_name": "joint.onnx",
+        "inference_settings": null,
+        "use_ort_extensions": false,
+        "external_initializers_file_name": null,
+        "constant_inputs_file_name": null,
+        "model_attributes": null
+    }
+}
+=== genai_config.json ===
+{
+  "model": {
+    "type": "nemotron_speech",
+    "vocab_size": 13088,
+    "num_mels": 128,
+    "fft_size": 512,
+    "hop_length": 160,
+    "win_length": 400,
+    "preemph": 0.97,
+    "log_eps": 5.96046448e-08,
+    "subsampling_factor": 8,
+    "left_context": 56,
+    "conv_context": 8,
+    "pre_encode_cache_size": 9,
+    "sample_rate": 16000,
+    "chunk_samples": 8960,
+    "blank_id": 13087,
+    "max_symbols_per_step": 10,
+    "encoder": {
+      "filename": "encoder.onnx",
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "inputs": {
+        "audio_features": "audio_signal",
+        "input_lengths": "length",
+        "cache_last_channel": "cache_last_channel",
+        "cache_last_time": "cache_last_time",
+        "cache_last_channel_len": "cache_last_channel_len",
+        "lang_id": "lang_id"
+      },
+      "outputs": {
+        "encoder_outputs": "outputs",
+        "output_lengths": "encoded_lengths",
+        "cache_last_channel_next": "cache_last_channel_next",
+        "cache_last_time_next": "cache_last_time_next",
+        "cache_last_channel_len_next": "cache_last_channel_len_next"
+      }
+    },
+    "decoder": {
+      "filename": "decoder.onnx",
+      "hidden_size": 640,
+      "num_hidden_layers": 2,
+      "inputs": {
+        "targets": "targets",
+        "lstm_hidden_state": "h_in",
+        "lstm_cell_state": "c_in"
+      },
+      "outputs": {
+        "outputs": "decoder_output",
+        "lstm_hidden_state": "h_out",
+        "lstm_cell_state": "c_out"
+      }
+    },
+    "joiner": {
+      "filename": "joint.onnx",
+      "inputs": {
+        "encoder_outputs": "encoder_output",
+        "decoder_outputs": "decoder_output"
+      },
+      "outputs": {
+        "logits": "joint_output"
+      }
+    },
+    "vad": {
+      "filename": "silero_vad.onnx",
+      "threshold": 0.3,
+      "silence_duration_ms": 3360,
+      "prefix_padding_ms": 560
+    }
+  }
+}
+=== audio_processor_config.json ===
+{
+  "model_type": "speech_features",
+  "audio_params": {
+    "sample_rate": 16000,
+    "n_fft": 512,
+    "hop_length": 160,
+    "n_mels": 128,
+    "window_length": 400,
+    "window_type": "hann",
+    "fmin": 0,
+    "fmax": 8000,
+    "dither": 1e-05,
+    "preemphasis": 0.97,
+    "log_zero_guard_type": "add",
+    "log_zero_guard_value": 1e-10,
+    "normalize": "NA",
+    "center": true,
+    "mag_power": 2.0
+  }
+}=== space api ===
+id=ottema/nemotron-3.5-asr-ptbr-webgpu runtime=RUNNING sdk=static
+=== github repo ===
+full=khawjaahmad/nemotron-asr-webgpu desc=Nemotron 3.5 ASR (INT4) running fully in-browser via onnxruntime-web + WebGPU — record, live streaming, and file modes. lang=JavaScript pushed=2026-06-09T10:56:42Z stars=3
+=== github README (head) ===
+# Nemotron 3.5 ASR — in-browser (WebGPU)
+
+NVIDIA **Nemotron 3.5 ASR** (cache-aware FastConformer-RNNT, INT4 ONNX) running **entirely client-side** via `onnxruntime-web` on WebGPU. Model weights (~750 MB total; the encoder alone is ~690 MB) are fetched from the Hugging Face `onnx-community` repo and **persisted on-device via the Cache API**, so re-opening the page is instant.
+
+Click **Load model** to start the one-time download — the Record / Live / File controls stay disabled until the model is ready.
+
+## Modes
+- **Record** — capture from the mic, transcribe on stop (offline `center=true` features, highest accuracy).
+- **Live** — real-time streaming. A voice-activity detector gates the model so it only runs while you're speaking, and each speech segment becomes its own transcript line. Text appears as you talk.
+- **File** — decode + resample any audio file to 16 kHz locally, then transcribe.
+
+`lang_id` defaults to `0` (auto). The model appends a detected `<xx-XX>` language tag, shown as a chip and strippable via the checkbox.
+
+## Project structure
+```
+.
+├── index.html          # markup; loads src/app.js as a module
+├── netlify.toml        # static deploy config (publish = ".")
+├── README.md
+└── src/
+    ├── styles.css        # Spark Dark design system + ASR components
+    ├── app.js            # main thread: UI, model-load gating, audio capture, VAD, worker messaging
+    ├── worker.js         # Web Worker: ONNX sessions, model loading/caching, encoder loop, RNN-T greedy decode
+    ├── shared.js         # constants + pure DSP (mel filterbank, FFT, offline/streaming features, detokenizer)
+    └── mic-processor.js  # AudioWorklet: forwards 16 kHz PCM frames off the main thread
+```
+
+All heavy compute runs in the worker, so the UI never blocks.
+
+## How Live mode works
+- `mic-processor.js` frames the 16 kHz mic stream; the main thread reads those frames.
+- An energy-based voice-activity detector (`createEnergyVAD` in `app.js`) with an adaptive noise floor and onset/hangover hysteresis decides when speech starts and stops.
+- On speech **start** a streaming session opens (`streamStart`) and audio is sent to the worker in ~200 ms chunks while speech is active. On speech **end** the segment is finalized (`streamEnd`) and committed as its own transcript line.
+- The streaming feature extractor (`StreamingMel` in `shared.js`) produces frames identical to the offline path (same `center=true` framing), so the encoder receives the features it was trained on.
+
+## Execution-provider split
+- **Encoder** (heavy conv/attention, ~690 MB) runs on **WebGPU**.
+- **Decoder + joint** (tiny, run autoregressively per token) run on the **CPU (wasm)**. Running the RNN-T greedy loop on WebGPU would mean many tiny GPU dispatch/readback round-trips per audio chunk; the CPU has no per-call sync cost, which is what lets live streaming keep up.
+
+## Memory & mobile
+- Weights stream **straight into the Cache API** (disk-backed) and are handed to ONNX Runtime as a `Blob` — no 690 MB `ArrayBuffer` is built in the JS heap.
+- Mobile **requires** WebGPU for the encoder; the 690 MB model is not run on the wasm CPU on phones. A clear message is shown when WebGPU is missing.
+- **Clear cached model** (under diagnostics) wipes the on-device cache; reload to re-download.
+
+## Run locally
+Module workers and the mic require a real origin — `file://` will **not** work.
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Deploy on Netlify
+Static site, no build step. `netlify.toml` sets `publish = "."`. Connect the repo in Netlify and deploy — it serves over HTTPS, which satisfies the WebGPU + microphone secure-context requirement.
+
+## Requirements
+- A WebGPU browser (Chrome/Edge desktop; Chrome on Android; Safari 18+ on iOS; Firefox behind a flag).
+- ~750 MB download on first load (persisted on-device afterward via the Cache API).
+
+## Credits
+Model © NVIDIA. ONNX export by the Hugging Face `onnx-community`. Inference via `onnxruntime-web`.
+=== base README head ===
+---
+license: openmdw-1.1
+base_model: nvidia/nemotron-3.5-asr-streaming-0.6b
+library_name: nemo
+pipeline_tag: automatic-speech-recognition
+language:
+  - pt
+tags:
+  - nemo
+  - asr
+  - speech-recognition
+  - pt-BR
+  - brazilian-portuguese
+  - fastconformer
+  - rnnt
+  - streaming-asr
+  - parakeet
+  - fine-tuned
+datasets:
+  - nilc-nlp/CORAA
+  - facebook/multilingual_librispeech
+  - mozilla-foundation/common_voice_9_0
+model-index:
+  - name: nemotron-3.5-asr-ptbr
+    results:
+      - task:
+          type: automatic-speech-recognition
+          name: Automatic Speech Recognition
+        dataset:
+          type: nilc-nlp/CORAA
+          name: CORAA (test split)
+          split: test
+        metrics:
+          - type: wer
+            value: 20.96
+            name: WER (normalized)
+          - type: cer
+            value: 10.89
+            name: CER (normalized)
+      - task:
+          type: automatic-speech-recognition
+          name: Automatic Speech Recognition
+        dataset:
+          type: google/fleurs
+          name: FLEURS pt_br (test)
+          config: pt_br
+          split: test
+        metrics:
+          - type: wer
+            value: 10.37
+            name: WER (normalized)
+          - type: cer
+            value: 5.16
+            name: CER (normalized)
+---
+
+# Nemotron 3.5 ASR — Brazilian Portuguese
+
+Adaptação para **português brasileiro** do [`nvidia/nemotron-3.5-asr-streaming-0.6b`](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), com fine-tuning em aproximadamente **366 mil amostras de fala PT-BR** (CORAA + Multilingual LibriSpeech + Mozilla Common Voice 9.0).
+
+O modelo é indicado para reconhecimento de fala em português brasileiro em aplicações de batch e streaming de baixa latência.
+
+## Destaques
+
+- **600 milhões de parâmetros**
+- Especializado em **português brasileiro**
+- Encoder Cache-Aware FastConformer + decoder RNNT
+- Streaming nativo com chunk sizes configuráveis (80 ms a 1.12 s)
+- Compatível com NVIDIA NeMo
+- WER normalizado menor que o modelo base (zero-shot) e que o Whisper Large v3 no split oficial de teste do CORAA
+
+A arquitetura e o tokenizer são herdados integralmente do checkpoint base da NVIDIA. O fine-tuning adapta as representações acústicas e linguísticas para fala em português brasileiro.
+
+## Benchmark
+
+### CORAA — split oficial de teste
+
+Todos os modelos foram avaliados sobre as mesmas **12.676 amostras (≈ 17,6 horas)** do split oficial de teste do CORAA, com a mesma rotina de normalização textual aplicada a referência e hipótese.
+
+**O split de teste foi usado exclusivamente para avaliação e não foi incluído no fine-tuning.** O treinamento utilizou apenas os splits de treino e validação do CORAA.

@@ -1,0 +1,7 @@
+loop_count = 1
+num_threads = 8
+powersave = 0
+gpu_device = -1
+cooling_down = 0
+                         model   prefill tps    decode tps
+                    qwen3_0.6b         17.80          0.18

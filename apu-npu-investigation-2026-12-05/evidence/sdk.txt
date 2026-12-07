@@ -1,0 +1,101 @@
+== NeuroPilot Express SDK contents
+total 33169
+-rw-------+       1 root root   128452 Sep 25  2025 LICENSE AGREEMENT.pdf
+drwx------+       2 root root     3452 Sep 25  2025 api
+-rw-------+       1 root root   771056 Sep 25  2025 libneuron_buffer_allocator.so
+-rw-------+       1 root root 13621224 Sep 25  2025 libneuronusdk_adapter.mtk.so
+drwx------+       2 root root     3452 Sep 25  2025 mtk_converter-8.13.0_public_packages
+-rw-------+       1 root root 19389117 Sep 25  2025 mtk_neuron-8.2.23-py3-none-linux_x86_64.whl
+drwx------+       4 root root     3452 Dec  5 00:01 wheel
+== target presets (nir-compilation-service)
+              ],
+              "presets": {
+                "mt6991": ["edpa1.2", "mdla5.5", "mvpu2.5"],
+                "mt6989": ["edpa1.0", "mdla5.1", "mvpu2.5"],
+                "mt6899": ["edpa1.2", "mdla5.3", "mvpu2.5"],
+                "mt6897": ["edpa1.0", "mdla5.0", "mvpu2.5"],
+                "mt8678": ["edpa1.2", "mdla5.5", "mvpu2.5"]
+              }
+== neuron wheel
+Archive:  /root/apuprobe/sdk/neuropilot-express-sdk-8.0.8-build20250925/mtk_neuron-8.2.23-py3-none-linux_x86_64.whl
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       80  2025-04-28 16:16   mtk_neuron/__init__.py
+      623  2025-04-28 16:16   mtk_neuron/command.py
+     2524  2025-04-28 16:16   mtk_neuron/extract_shared.py
+     4953  2025-04-28 16:16   mtk_neuron/mtk_neuron.py
+ 12914936  2025-04-28 16:16   mtk_neuron/bin/nir-compilation-service
+  1612912  2024-03-25 16:11   mtk_neuron/lib/libc++.so.1
+ 12404824  2025-04-28 16:16   mtk_neuron/lib/libextract_shared.so
+ 12404824  2025-04-28 16:16   mtk_neuron/lib/libextract_shared.so.8
+ 12404824  2025-04-28 16:16   mtk_neuron/lib/libextract_shared.so.8.2.23
+      204  2025-04-28 16:16   mtk_neuron-8.2.23.dist-info/METADATA
+      101  2025-04-28 16:16   mtk_neuron-8.2.23.dist-info/WHEEL
+      171  2025-04-28 16:16   mtk_neuron-8.2.23.dist-info/entry_points.txt
+       11  2025-04-28 16:16   mtk_neuron-8.2.23.dist-info/top_level.txt
+     1216  2025-04-28 16:16   mtk_neuron-8.2.23.dist-info/RECORD
+---------                     -------
+ 51752203                     14 files
+== adapter arch
+/root/apuprobe/sdk/neuropilot-express-sdk-8.0.8-build20250925/libneuronusdk_adapter.mtk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=091875133257f27d43f5e7f6b5739fe3d937dcbe, stripped
+== adapter exports (NeuronAdapter API)
+NeuronCompilation_create
+NeuronCompilation_createForBatch
+NeuronCompilation_createForDebug
+NeuronCompilation_createForDevices
+NeuronCompilation_createForMultiExecutions
+NeuronCompilation_createV2
+NeuronCompilation_createWithOptions
+NeuronCompilation_finish
+NeuronCompilation_free
+NeuronCompilation_getCompiledNetworkSize
+NeuronCompilation_getInputNumbers
+NeuronCompilation_getInputPaddedDimensions
+NeuronCompilation_getInputPaddedSize
+NeuronCompilation_getOptimizationString
+NeuronCompilation_getOutputNumbers
+NeuronCompilation_getOutputPaddedDimensions
+NeuronCompilation_getOutputPaddedSize
+NeuronCompilation_getPreference
+NeuronCompilation_getPriority
+NeuronCompilation_getSupportedOperations
+NeuronCompilation_setCaching
+NeuronCompilation_setL1MemorySizeKb
+NeuronCompilation_setOnlyAllowOptimizationString
+NeuronCompilation_setOptimizationHint
+NeuronCompilation_setOptimizationString
+NeuronCompilation_setPreference
+NeuronCompilation_setPriority
+NeuronCompilation_setSWDilatedConv
+NeuronCompilation_setTrimIOAlignment
+NeuronCompilation_storeCompiledNetwork
+NeuronDebug_setReportPath
+NeuronDevice_getDescription
+NeuronDevice_getExtensionSupport
+NeuronDevice_getName
+NeuronEvent_createFromSyncFenceFd
+NeuronEvent_free
+NeuronEvent_freeForce
+NeuronEvent_getSyncFenceFd
+NeuronEvent_wait
+NeuronExecution_compute
+NeuronExecution_create
+NeuronExecution_flushExecution
+NeuronExecution_free
+NeuronExecution_getOutputOperandDimensions
+NeuronExecution_getOutputOperandRank
+NeuronExecution_queryOutput
+NeuronExecution_queryOutputPointer
+NeuronExecution_resetParallelResources
+NeuronExecution_setAbortTime
+NeuronExecution_setBatchDone
+NeuronExecution_setBoostHint
+NeuronExecution_setCacheFlushHint
+NeuronExecution_setDeadline
+NeuronExecution_setIODone
+NeuronExecution_setInput
+NeuronExecution_setInputFromMemory
+NeuronExecution_setJobPoolSize
+NeuronExecution_setLoopTimeout
+NeuronExecution_setOutput
+NeuronExecution_setOutputFromMemory

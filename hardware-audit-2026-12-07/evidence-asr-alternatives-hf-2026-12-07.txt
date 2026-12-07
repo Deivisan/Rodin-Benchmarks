@@ -1,0 +1,177 @@
+===== ggerganov/whisper.cpp =====
+id=ggerganov/whisper.cpp pipe=automatic-speech-recognition lib=null
+  .gitattributes
+  README.md
+  ggml-base-encoder.mlmodelc.zip
+  ggml-base-q5_1.bin
+  ggml-base-q8_0.bin
+  ggml-base.bin
+  ggml-base.en-encoder.mlmodelc.zip
+  ggml-base.en-q5_1.bin
+  ggml-base.en-q8_0.bin
+  ggml-base.en.bin
+  ggml-large-v1-encoder.mlmodelc.zip
+  ggml-large-v1.bin
+  ggml-large-v2-encoder.mlmodelc.zip
+  ggml-large-v2-q5_0.bin
+  ggml-large-v2-q8_0.bin
+  ggml-large-v2.bin
+  ggml-large-v3-encoder.mlmodelc.zip
+  ggml-large-v3-q5_0.bin
+  ggml-large-v3-turbo-encoder.mlmodelc.zip
+  ggml-large-v3-turbo-q5_0.bin
+  ggml-large-v3-turbo-q8_0.bin
+  ggml-large-v3-turbo.bin
+  ggml-large-v3.bin
+  ggml-medium-encoder.mlmodelc.zip
+  ggml-medium-q5_0.bin
+  ggml-medium-q8_0.bin
+  ggml-medium.bin
+  ggml-medium.en-encoder.mlmodelc.zip
+  ggml-medium.en-q5_0.bin
+  ggml-medium.en-q8_0.bin
+  ggml-medium.en.bin
+  ggml-small-encoder.mlmodelc.zip
+  ggml-small-q5_1.bin
+  ggml-small-q8_0.bin
+  ggml-small.bin
+  ggml-small.en-encoder.mlmodelc.zip
+  ggml-small.en-q5_1.bin
+  ggml-small.en-q8_0.bin
+  ggml-small.en.bin
+===== onnx-community/whisper-small.en-ONNX =====
+id=null pipe=null lib=null
+===== csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 =====
+id=csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 pipe=automatic-speech-recognition lib=sherpa-onnx
+  .gitattributes
+  README.md
+  decoder.int8.onnx
+  encoder.int8.onnx
+  joiner.int8.onnx
+  test_wavs/0.wav
+  tokens.txt
+===== onnx-community/parakeet-tdt-0.6b-v3-ONNX =====
+id=null pipe=null lib=null
+===== onnx-community/moonshine-tiny-ONNX =====
+id=onnx-community/moonshine-tiny-ONNX pipe=automatic-speech-recognition lib=transformers.js
+  .gitattributes
+  README.md
+  config.json
+  generation_config.json
+  onnx/decoder_model.onnx
+  onnx/decoder_model_bnb4.onnx
+  onnx/decoder_model_fp16.onnx
+  onnx/decoder_model_int8.onnx
+  onnx/decoder_model_merged.onnx
+  onnx/decoder_model_merged_bnb4.onnx
+  onnx/decoder_model_merged_fp16.onnx
+  onnx/decoder_model_merged_int8.onnx
+  onnx/decoder_model_merged_q4.onnx
+  onnx/decoder_model_merged_q4f16.onnx
+  onnx/decoder_model_merged_quantized.onnx
+  onnx/decoder_model_merged_uint8.onnx
+  onnx/decoder_model_q4.onnx
+  onnx/decoder_model_q4f16.onnx
+  onnx/decoder_model_quantized.onnx
+  onnx/decoder_model_uint8.onnx
+  onnx/decoder_with_past_model.onnx
+  onnx/decoder_with_past_model_bnb4.onnx
+  onnx/decoder_with_past_model_fp16.onnx
+  onnx/decoder_with_past_model_int8.onnx
+  onnx/decoder_with_past_model_q4.onnx
+  onnx/decoder_with_past_model_q4f16.onnx
+  onnx/decoder_with_past_model_quantized.onnx
+  onnx/decoder_with_past_model_uint8.onnx
+  onnx/encoder_model.onnx
+  onnx/encoder_model_bnb4.onnx
+  onnx/encoder_model_fp16.onnx
+  onnx/encoder_model_int8.onnx
+  onnx/encoder_model_q4.onnx
+  onnx/encoder_model_q4f16.onnx
+  onnx/encoder_model_quantized.onnx
+  onnx/encoder_model_uint8.onnx
+  preprocessor_config.json
+  special_tokens_map.json
+  tokenizer.json
+===== FunAudioLLM/SenseVoiceSmall =====
+id=FunAudioLLM/SenseVoiceSmall pipe=automatic-speech-recognition lib=funasr
+  .gitattributes
+  README.md
+  README_ja.md
+  README_zh.md
+  am.mvn
+  chn_jpn_yue_eng_ko_spectok.bpe.model
+  config.yaml
+  configuration.json
+  demo.py
+  example/en.mp3
+  example/ja.mp3
+  example/ko.mp3
+  example/yue.mp3
+  example/zh.mp3
+  image/aed_figure.png
+  image/asr_results.png
+  image/asr_results1.png
+  image/asr_results2.png
+  image/dingding_funasr.png
+  image/dingding_sv.png
+  image/inference.png
+  image/sensevoice.png
+  image/sensevoice2.png
+  image/ser_figure.png
+  image/ser_table.png
+  image/webui.png
+  image/wechat.png
+  model.pt
+  requirements.txt
+===== owenshepherd/whisper-large-v3-turbo-ONNX =====
+id=null pipe=null lib=null
+===== csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 =====
+652282309	encoder.int8.onnx
+7257753	decoder.int8.onnx
+1739080	joiner.int8.onnx
+237964	test_wavs/0.wav
+9384	tokens.txt
+4736	README.md
+1607	.gitattributes
+0	test_wavs
+===== csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 =====
+652282294	encoder.int8.onnx
+11845274	decoder.int8.onnx
+6355277	joiner.int8.onnx
+235052	test_wavs/es.wav
+219180	test_wavs/fr.wav
+184608	test_wavs/en.wav
+121388	test_wavs/de.wav
+93939	tokens.txt
+4905	README.md
+1607	.gitattributes
+0	test_wavs
+===== csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17 =====
+jq: error (at <stdin>:0): Cannot index string with string ("size")
+===== ggerganov/whisper.cpp =====
+3095033483	ggml-large-v3.bin
+3094623691	ggml-large-v2.bin
+3094623691	ggml-large-v1.bin
+1656129691	ggml-large-v2-q8_0.bin
+1624555275	ggml-large-v3-turbo.bin
+1533774781	ggml-medium.en.bin
+1533763059	ggml-medium.bin
+1177529527	ggml-large-v1-encoder.mlmodelc.zip
+1175711232	ggml-large-v3-encoder.mlmodelc.zip
+1174643458	ggml-large-v2-encoder.mlmodelc.zip
+1173393014	ggml-large-v3-turbo-encoder.mlmodelc.zip
+1081140203	ggml-large-v3-q5_0.bin
+1080732091	ggml-large-v2-q5_0.bin
+874188075	ggml-large-v3-turbo-q8_0.bin
+823382461	ggml-medium.en-q8_0.bin
+823369779	ggml-medium-q8_0.bin
+574041195	ggml-large-v3-turbo-q5_0.bin
+567829413	ggml-medium-encoder.mlmodelc.zip
+566993085	ggml-medium.en-encoder.mlmodelc.zip
+539225533	ggml-medium.en-q5_0.bin
+539212467	ggml-medium-q5_0.bin
+487614201	ggml-small.en.bin
+487601967	ggml-small.bin
+264477561	ggml-small.en-q8_0.bin
+264464607	ggml-small-q8_0.bin

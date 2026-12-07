@@ -1,0 +1,10 @@
+CPU Group: [ 0  1  2  3 ], 300000 - 2100000
+CPU Group: [ 4  5  6 ], 400000 - 3000000
+CPU Group: [ 7 ], 1000000 - 3250000
+| model                          |  modelSize | backend    | threads | precision  | test          | speed(tok/s) |
+| ------------------------------ | ---------: | ---------- | ----: | ---------- | ------------- | ------------ |
+| qwen3-0.6b-mnn                 | 394.35 MiB | CPU        |     8 | Low        | pp512         | 157.59 ± 29.97 |
+| qwen3-0.6b-mnn                 | 394.35 MiB | CPU        |     8 | Low        | tg128         | 11.23 ± 1.32 |
+| qwen3-0.6b-mnn                 | 394.35 MiB | CPU        |     8 | Low        | pp64+tg32     | 141.12 ± 37.09<br>17.80 ± 3.27 |
+decode wall speed (incl. sampling): 17.79 ± 3.27 tok/s
+

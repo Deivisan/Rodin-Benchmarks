@@ -1,0 +1,50 @@
+thermal antes: cpu-big=56268 gpu0=-274000 load=15.32 15.11 15.08 2/6172 27229
+apu_ipi antes:
+532:         36          0          0          0          0          0          0          0     GICv3 323 Level     apu_ipi
+=== enum ===
+getDeviceCount=4dev 0 name=mtk-dsp_shim type=4 version=8.2.6 featureLevel=1000008
+dev 1 name=mtk-mdla_shim type=4 version=8.2.6 featureLevel=1000008
+dev 2 name=mtk-neuron_shim type=4 version=8.2.6 featureLevel=1000008
+dev 3 name=nnapi-reference type=2 version=1796440727 featureLevel=1000008
+done
+rc=0
+=== fc5_1 (mtk-mdla_shim) ===
+fc5 dev=1
+device mtk-mdla_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=1549 apu_ipi=0 shim_ticks=0 gops=693
+rc=0
+=== fc5_2 (mtk-neuron_shim) ===
+fc5 dev=2
+device mtk-neuron_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=1615 apu_ipi=0 shim_ticks=0 gops=664
+rc=0
+=== fc5_3 (nnapi-reference CPU) ===
+fc5 dev=3
+device nnapi-reference M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=8753 apu_ipi=0 shim_ticks=0 gops=122
+rc=0
+apu_ipi depois:
+532:        147          0          0          0          0          0          0          0     GICv3 323 Level     apu_ipi
+thermal depois: cpu-big=65275 gpu0=57796 load=15.37 15.12 15.08 7/6184 27304
+--- rodada 2 2026-12-07T15:14:21Z cpu-big=63390 apu_ipi=532:        149
+fc5 dev=1
+device mtk-mdla_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=1659 apu_ipi=0 shim_ticks=0 gops=647
+fc5 dev=3
+device nnapi-reference M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=8466 apu_ipi=0 shim_ticks=0 gops=126
+--- rodada 3 2026-12-07T15:14:22Z cpu-big=68370 apu_ipi=532:        205
+fc5 dev=1
+device mtk-mdla_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=2163 apu_ipi=0 shim_ticks=0 gops=496
+fc5 dev=3
+device nnapi-reference M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=5772 apu_ipi=0 shim_ticks=0 gops=186
+thermal fim cpu-big=73126 gpu2=-274000

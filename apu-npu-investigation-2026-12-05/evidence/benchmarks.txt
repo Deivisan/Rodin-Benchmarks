@@ -1,0 +1,42 @@
+NOTA: nos blocos do probe fc4, os campos apu_ipi=0/shimpid=0 sao bug do parser interno do probe.
+Os deltas confiaveis sao os calculados no shell (ipi_before/ipi_after) e os do probe fc5.
+
+== control runs (int8 128x2048x2048, 50 iters)
+-- DEV=1 ipi_before=857
+fc5 dev=1
+device mtk-mdla_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=2422 apu_ipi=0 shim_ticks=5 gops=443
+ipi_after=912 delta=55
+-- DEV=3 ipi_before=912
+fc5 dev=3
+device nnapi-reference M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=18278 apu_ipi=0 shim_ticks=0 gops=58
+ipi_after=912 delta=0
+-- DEV=2 ipi_before=912
+fc5 dev=2
+device mtk-neuron_shim M=128
+correct out8[0]=255 expect=255
+ok=50 us/op=3941 apu_ipi=0 shim_ticks=7 gops=272
+ipi_after=967 delta=55
+== batch-1 GEMV (fc4, 10 iters)
+fc4
+devices mdla=1 neuron=2 ref=3 shimpid=0
+FC mtk-mdla_shim int8 M=1 K=2048 N=2048 ok=10/10 us/op=4827 gops=1 apu_ipi=0 shim_ticks=0
+FC mtk-mdla_shim int8 M=32 K=2048 N=2048 ok=10/10 us/op=5946 gops=45 apu_ipi=0 shim_ticks=0
+FC mtk-mdla_shim int8 M=128 K=2048 N=2048 ok=10/10 us/op=6137 gops=174 apu_ipi=0 shim_ticks=0
+FC mtk-neuron_shim int8 M=1 K=2048 N=2048 ok=10/10 us/op=3161 gops=2 apu_ipi=0 shim_ticks=0
+FC mtk-neuron_shim int8 M=32 K=2048 N=2048 ok=10/10 us/op=2719 gops=98 apu_ipi=0 shim_ticks=0
+FC mtk-neuron_shim int8 M=128 K=2048 N=2048 ok=10/10 us/op=5057 gops=212 apu_ipi=0 shim_ticks=0
+FC nnapi-reference int8 M=1 K=2048 N=2048 ok=10/10 us/op=10633 gops=0 apu_ipi=0 shim_ticks=0
+FC nnapi-reference int8 M=32 K=2048 N=2048 ok=10/10 us/op=29188 gops=9 apu_ipi=0 shim_ticks=0
+FC nnapi-reference int8 M=128 K=2048 N=2048 ok=10/10 us/op=32332 gops=33 apu_ipi=0 shim_ticks=0
+done
+== CPU baseline llama.cpp
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CPU        |       8 |            pp64 |        104.29 ± 1.98 |
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CPU        |       8 |            tg32 |         24.39 ± 0.71 |
+
+build: 230c2d5 (1)
