@@ -1,0 +1,4 @@
+=== FLEURS parquet pt_br ===
+["https://huggingface.co/api/datasets/google/fleurs/parquet/pt_br/test/0.parquet"]
+=== config padrao ===
+{"error":"The server is busier than usual and the response is not ready yet. Please retry later."}

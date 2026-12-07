@@ -1,0 +1,13 @@
+=== alefiury/parakeet-tdt-v3-ptBR-30s-onnx tree ===
+1579	.gitattributes
+10397	README.md
+91	config.json
+18309430	decoder_joint-model.int8.onnx
+72520894	decoder_joint-model.onnx
+654315598	encoder-model.int8.onnx
+41842955	encoder-model.onnx
+2435420160	encoder-model.onnx.data
+139764	nemo128.onnx
+93939	vocab.txt
+=== fleurs pt_br ===
+jq: error (at <stdin>:0): Cannot index string with string ("size")

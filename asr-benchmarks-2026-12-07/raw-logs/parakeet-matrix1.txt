@@ -1,0 +1,14 @@
+{"kind": "load", "model": "alefiury/parakeet-tdt-v3-ptBR-30s-onnx", "quantization": "int8", "loadSeconds": 2.048, "tempStartC": 60.988, "peakRamMb": 1221.2}
+warmup ok
+{"file": "dataset-30s.wav", "run": 1, "inferenceSeconds": 2.326, "rtf": 0.0741, "peakRamMb": 1626.7, "tempEndC": 74.828}
+{"file": "dataset-30s.wav", "run": 2, "inferenceSeconds": 2.227, "rtf": 0.071, "peakRamMb": 1939.7, "tempEndC": 78.439}
+{"file": "dataset-30s.wav", "run": 3, "inferenceSeconds": 2.503, "rtf": 0.0798, "peakRamMb": 1969.7, "tempEndC": 80.819}
+{"file": "dataset-60s.wav", "run": 1, "inferenceSeconds": 5.171, "rtf": 0.0818, "peakRamMb": 2064.4, "tempEndC": 83.658}
+{"file": "dataset-60s.wav", "run": 2, "inferenceSeconds": 5.568, "rtf": 0.0881, "peakRamMb": 2685.1, "tempEndC": 84.638}
+{"file": "dataset-60s.wav", "run": 3, "inferenceSeconds": 5.018, "rtf": 0.0794, "peakRamMb": 2746.2, "tempEndC": 84.701}
+{"file": "tts-30s.wav", "run": 1, "inferenceSeconds": 1.497, "rtf": 0.0693, "peakRamMb": 2746.2, "tempEndC": 75.53}
+{"file": "tts-30s.wav", "run": 2, "inferenceSeconds": 1.604, "rtf": 0.0742, "peakRamMb": 2746.2, "tempEndC": 78.399}
+{"file": "tts-30s.wav", "run": 3, "inferenceSeconds": 1.477, "rtf": 0.0684, "peakRamMb": 2746.2, "tempEndC": 79.543}
+{"file": "tts-technical.wav", "run": 1, "inferenceSeconds": 3.769, "rtf": 0.0743, "peakRamMb": 2784.2, "tempEndC": 83.201}
+{"file": "tts-technical.wav", "run": 2, "inferenceSeconds": 4.471, "rtf": 0.0882, "peakRamMb": 2833.1, "tempEndC": 84.429}
+{"file": "tts-technical.wav", "run": 3, "inferenceSeconds": 4.736, "rtf": 0.0934, "peakRamMb": 2835.4, "tempEndC": 86.471}

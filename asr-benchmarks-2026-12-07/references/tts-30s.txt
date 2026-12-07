@@ -1,0 +1,1 @@
+A ideia é usar o reconhecimento de voz dentro do teclado, para eu ditar mensagens sem precisar digitar. Se a transcrição for rápida, o texto vai aparecendo enquanto eu falo. Mas se o modelo for lento, a experiência fica ruim, porque eu termino de falar e preciso esperar vários segundos até o resultado aparecer na tela do celular.

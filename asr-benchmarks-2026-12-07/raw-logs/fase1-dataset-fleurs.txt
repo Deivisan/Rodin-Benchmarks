@@ -1,0 +1,7 @@
+baixando https://huggingface.co/api/datasets/google/fleurs/parquet/pt_br/test/0.parquet ...
+parquet: 741.8 MB
+colunas: ['id', 'num_samples', 'path', 'audio', 'transcription', 'raw_transcription', 'gender', 'lang_id', 'language', 'lang_group_id'] linhas: 919
+selecionados: 24 clipes, 322.5s
+dataset-30s.wav: 31.38s (2 clipes)
+dataset-60s.wav: 63.18s (5 clipes)
+dataset-5min.wav: 300.30s (22 clipes)

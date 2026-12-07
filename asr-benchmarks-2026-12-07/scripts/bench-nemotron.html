@@ -1,0 +1,182 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rodin ASR Lab — Nemotron bench harness</title>
+<pre id="log">iniciando...</pre>
+<script type="module">
+const logEl = document.getElementById("log");
+const log = (s) => { logEl.textContent += "\n" + s; console.log(s); };
+const report = async (obj) => {
+  obj.t_wall = new Date().toISOString();
+  obj.ua = navigator.userAgent;
+  try {
+    await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj), keepalive: true });
+  } catch (e) { console.error("report failed", e); }
+};
+const params = new URLSearchParams(location.search);
+const now = () => performance.now();
+
+async function probeGPU() {
+  const out = { kind: "probe", hasGPU: !!navigator.gpu };
+  if (navigator.gpu) {
+    try {
+      const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
+      out.adapter = !!adapter;
+      if (adapter) {
+        const info = adapter.info || {};
+        out.info = { vendor: info.vendor, device: info.device, architecture: info.architecture, description: info.description, isFallbackAdapter: info.isFallbackAdapter };
+        try { out.adapterInfoFn = await adapter.requestAdapterInfo(); } catch (e) { out.adapterInfoErr = String(e); }
+        out.limits = {};
+        for (const k of ["maxBufferSize", "maxStorageBufferBindingSize", "maxComputeWorkgroupSizeX", "maxComputeWorkgroupsPerDimension", "maxTextureDimension2D"]) {
+          try { out.limits[k] = adapter.limits[k]; } catch {}
+        }
+        const t0 = now();
+        const device = await adapter.requestDevice();
+        out.deviceMs = +(now() - t0).toFixed(1);
+        device.lost.then((i) => report({ kind: "deviceLost", reason: i.reason, message: i.message }));
+        device.destroy();
+      }
+    } catch (e) { out.error = String(e && (e.stack || e.message || e)); }
+  }
+  await report(out);
+  log("PROBE " + JSON.stringify(out));
+  return out;
+}
+
+function makeWorker() {
+  const w = new Worker("/src/worker.js", { type: "module" });
+  const waiters = [];
+  const listeners = [];
+  w.onmessage = (e) => {
+    const m = e.data;
+    for (const fn of listeners) fn(m);
+    for (let i = waiters.length - 1; i >= 0; i--) {
+      if (waiters[i].pred(m)) { const { resolve } = waiters.splice(i, 1)[0]; resolve(m); }
+    }
+  };
+  w.onerror = (e) => report({ kind: "workerError", message: String(e.message || e) });
+  const waitFor = (pred, timeoutMs = 1800000) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout aguardando worker")), timeoutMs);
+    waiters.push({ pred, resolve: (m) => { clearTimeout(timer); resolve(m); } });
+  });
+  return { w, waitFor, listeners };
+}
+
+async function decodeAudio(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error("audio HTTP " + resp.status);
+  const buf = await resp.arrayBuffer();
+  const ctx = new AudioContext({ sampleRate: 16000 });
+  const audio = await ctx.decodeAudioData(buf);
+  await ctx.close();
+  return { samples: audio.getChannelData(0).slice(), duration: audio.duration };
+}
+
+async function runFull(worker, file, runIdx) {
+  const { samples, duration } = await decodeAudio("/audio/" + file);
+  const t0 = now();
+  let firstTextAt = null, partials = 0;
+  const onMsg = (m) => {
+    if (m.type === "partial") {
+      partials++;
+      if (firstTextAt === null && m.text && m.text.trim()) firstTextAt = now();
+    }
+  };
+  worker.listeners.push(onMsg);
+  const finalP = worker.waitFor((m) => m.type === "final" || m.type === "error");
+  worker.w.postMessage({ type: "transcribeFull", samples: samples.buffer, langId: 12 });
+  const fin = await finalP;
+  worker.listeners.splice(worker.listeners.indexOf(onMsg), 1);
+  const t1 = now();
+  const rec = {
+    kind: "run", mode: "full", file, run: runIdx, audioSeconds: +duration.toFixed(2),
+    inferenceMs: +(t1 - t0).toFixed(1),
+    ttftMs: firstTextAt === null ? null : +(firstTextAt - t0).toFixed(1),
+    partials, text: fin.text || null, tokens: fin.tokens || null,
+    error: fin.type === "error" ? fin.message : null,
+  };
+  await report(rec);
+  log(`RUN ${file} #${runIdx} ${rec.inferenceMs}ms ttft=${rec.ttftMs} :: ${rec.text}`);
+  return rec;
+}
+
+async function runStream(worker, file, runIdx) {
+  const { samples, duration } = await decodeAudio("/audio/" + file);
+  await new Promise((res) => { worker.w.postMessage({ type: "streamStart", langId: 12 }); worker.waitFor((m) => m.type === "stream-ready" || m.type === "error").then(res); });
+  const CHUNK = 3200; // 200 ms @16k
+  const t0 = now();
+  let firstTextAt = null, partials = 0, ticks = 0;
+  const onMsg = (m) => {
+    if (m.type === "partial") { partials++; if (firstTextAt === null && m.text && m.text.trim()) firstTextAt = now(); }
+    if (m.type === "stream-tick") ticks++;
+  };
+  worker.listeners.push(onMsg);
+  for (let off = 0; off < samples.length; off += CHUNK) {
+    const piece = samples.subarray(off, Math.min(off + CHUNK, samples.length));
+    const tickP = worker.waitFor((m) => m.type === "stream-tick" || m.type === "error");
+    worker.w.postMessage({ type: "streamAudio", samples: piece.buffer.slice(piece.byteOffset, piece.byteOffset + piece.byteLength) });
+    await tickP;
+  }
+  const finalP = worker.waitFor((m) => m.type === "final" || m.type === "error");
+  worker.w.postMessage({ type: "streamEnd" });
+  const fin = await finalP;
+  worker.listeners.splice(worker.listeners.indexOf(onMsg), 1);
+  const t1 = now();
+  const rec = {
+    kind: "run", mode: "stream", file, run: runIdx, audioSeconds: +duration.toFixed(2),
+    inferenceMs: +(t1 - t0).toFixed(1),
+    ttftMs: firstTextAt === null ? null : +(firstTextAt - t0).toFixed(1),
+    partials, ticks, text: fin.text || null, tokens: fin.tokens || null,
+    error: fin.type === "error" ? fin.message : null,
+  };
+  await report(rec);
+  log(`STREAM ${file} #${runIdx} ${rec.inferenceMs}ms ttft=${rec.ttftMs} :: ${rec.text}`);
+  return rec;
+}
+
+async function main() {
+  const probe = await probeGPU();
+  if (params.get("probe") === "1") { log("probe-only concluido"); return; }
+  if (!probe.adapter) { await report({ kind: "abort", reason: "sem adapter WebGPU" }); log("ABORT sem adapter"); return; }
+
+  const files = (params.get("files") || "dataset-30s.wav").split(",").filter(Boolean);
+  const runs = parseInt(params.get("runs") || "3", 10);
+  const mode = params.get("mode") || "full";
+  const worker = makeWorker();
+  const t0 = now();
+  let lastProgressAt = 0;
+  worker.listeners.push((m) => {
+    if (m.type === "progress") {
+      const t = now();
+      if (t - lastProgressAt > 3000) {
+        lastProgressAt = t;
+        log(`download ${m.label}: ${m.loaded}/${m.total} cached=${!!m.cached}`);
+        report({ kind: "progress", label: m.label, loaded: m.loaded, total: m.total, cached: !!m.cached }).catch(() => {});
+      }
+    }
+    if (m.type === "status" || m.type === "ep") log("worker: " + JSON.stringify(m));
+    if (m.type === "error") log("worker ERROR: " + m.message);
+  });
+  worker.w.postMessage({ type: "init" });
+  const ready = await worker.waitFor((m) => m.type === "ready" || m.type === "error");
+  const loadMs = +(now() - t0).toFixed(1);
+  await report({ kind: "init", loadMs, encoderEP: ready.encoderEP || null, error: ready.type === "error" ? ready.message : null });
+  log(`INIT ${loadMs}ms encoderEP=${ready.encoderEP} err=${ready.message || ""}`);
+  if (ready.type === "error") return;
+
+  for (const file of files) {
+    for (let r = 1; r <= runs; r++) {
+      try {
+        if (mode === "stream") await runStream(worker, file, r);
+        else await runFull(worker, file, r);
+      } catch (e) {
+        await report({ kind: "runError", file, run: r, mode, error: String(e && (e.stack || e.message || e)) });
+        log("RUN ERROR " + e);
+      }
+      await new Promise((r2) => setTimeout(r2, 600));
+    }
+  }
+  await report({ kind: "done", files, runs, mode });
+  log("DONE");
+}
+main().catch(async (e) => { await report({ kind: "fatal", error: String(e && (e.stack || e.message || e)) }); log("FATAL " + e); });
+</script>

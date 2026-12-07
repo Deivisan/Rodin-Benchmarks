@@ -1,0 +1,20 @@
+10s: 12.91s (pt-BR-FranciscaNeural)
+30s: 21.60s (pt-BR-AntonioNeural)
+60s: 43.97s (pt-BR-FranciscaNeural)
+technical: 50.71s (pt-BR-FranciscaNeural)
+spontaneous: 44.02s (pt-BR-AntonioNeural)
+long_a: 67.30s (pt-BR-FranciscaNeural)
+long_b: 71.78s (pt-BR-AntonioNeural)
+long_c: 64.82s (pt-BR-FranciscaNeural)
+noisy: ok (base 30s + ruido rosa)
+audio/05min.wav: 162.02s
+audio/10min.wav: 298.63s
+audio/10s.wav: 12.91s
+audio/30s.wav: 21.60s
+audio/60s.wav: 43.97s
+audio/dataset-30s.wav: 31.38s
+audio/dataset-5min.wav: 300.30s
+audio/dataset-60s.wav: 63.18s
+audio/noisy.wav: 21.60s
+audio/spontaneous.wav: 44.02s
+audio/technical.wav: 50.71s

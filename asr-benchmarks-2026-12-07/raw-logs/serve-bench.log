@@ -1,0 +1,244 @@
+servindo /home/deivi/nemotron-asr-webgpu em http://127.0.0.1:8000 (eventos: /home/deivi/Projetos/Rodin-Benchmarks/asr-benchmarks-2026-12-07/raw-logs/nemotron-webgpu-events.jsonl)
+127.0.0.1 - "GET /bench.html HTTP/1.1" 200 -
+127.0.0.1 - "GET /bench.html?files=dataset-30s.wav&runs=1&mode=full HTTP/1.1" 200 -
+[2026-12-07T15:34:16.876848+00:00] report: b'{"kind":"probe","hasGPU":true,"adapter":true,"info":{"vendor":"arm","device":"","architecture":"gen-5","description":"","isFallbackAdapter":false},"adapterInfoErr":"TypeError: adap'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:34:16.877526+00:00] report: b'{"kind":"deviceLost","reason":"destroyed","message":"Device was destroyed.","t_wall":"2026-12-07T15:34:16.875Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, '
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /src/worker.js HTTP/1.1" 200 -
+127.0.0.1 - "GET /src/shared.js HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - "GET /bench.html?files=dataset-30s.wav&runs=1&mode=full HTTP/1.1" 304 -
+[2026-12-07T15:35:44.941597+00:00] report: b'{"kind":"deviceLost","reason":"destroyed","message":"Device was destroyed.","t_wall":"2026-12-07T15:35:44.938Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, '
+[2026-12-07T15:35:44.941679+00:00] report: b'{"kind":"probe","hasGPU":true,"adapter":true,"info":{"vendor":"arm","device":"","architecture":"gen-5","description":"","isFallbackAdapter":false},"adapterInfoErr":"TypeError: adap'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /src/worker.js HTTP/1.1" 304 -
+127.0.0.1 - "GET /src/shared.js HTTP/1.1" 304 -
+[2026-12-07T15:35:47.812503+00:00] report: b'{"kind":"progress","label":"decoder.onnx.data","loaded":12114523,"total":59760640,"cached":false,"t_wall":"2026-12-07T15:35:47.808Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleW'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:35:51.442048+00:00] report: b'{"kind":"progress","label":"joint.onnx","loaded":1796,"total":1796,"cached":false,"t_wall":"2026-12-07T15:35:51.437Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (K'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:35:54.785432+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":68533,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:35:54.779Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWeb'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:35:57.786799+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":73721736,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:35:57.781Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Apple'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:36:00.786580+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":151951833,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:00.782Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:03.788956+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":230405348,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:03.782Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:06.791190+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":299379063,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:06.786Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:09.794781+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":376212757,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:09.789Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:12.796115+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":452401886,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:12.790Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:15.797776+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":529638494,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:15.792Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:18.801486+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":608862851,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:18.796Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:21.800293+00:00] report: b'{"kind":"progress","label":"encoder.onnx.data","loaded":678300023,"total":681652224,"cached":false,"t_wall":"2026-12-07T15:36:21.796Z","ua":"Mozilla/5.0 (Linux; Android 10; K) Appl'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:36:29.637815+00:00] report: b'{"kind":"init","loadMs":44689.6,"encoderEP":"webgpu","error":null,"t_wall":"2026-12-07T15:36:29.634Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-30s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:37:01.056867+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-30s.wav","run":1,"audioSeconds":31.38,"inferenceMs":31371.3,"ttftMs":2461.3,"partials":57,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na ca'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:37:01.691040+00:00] report: b'{"kind":"done","files":["dataset-30s.wav"],"runs":1,"mode":"full","t_wall":"2026-12-07T15:37:01.683Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - "GET /bench.html?files=dataset-30s.wav,dataset-60s.wav&runs=3&mode=full HTTP/1.1" 200 -
+[2026-12-07T15:37:38.242446+00:00] report: b'{"kind":"probe","hasGPU":true,"adapter":true,"info":{"vendor":"arm","device":"","architecture":"gen-5","description":"","isFallbackAdapter":false},"adapterInfoErr":"TypeError: adap'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:37:38.242733+00:00] report: b'{"kind":"deviceLost","reason":"destroyed","message":"Device was destroyed.","t_wall":"2026-12-07T15:37:38.240Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, '
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /src/worker.js HTTP/1.1" 304 -
+127.0.0.1 - "GET /src/shared.js HTTP/1.1" 304 -
+[2026-12-07T15:37:42.088082+00:00] report: b'{"kind":"init","loadMs":3838.7,"encoderEP":"webgpu","error":null,"t_wall":"2026-12-07T15:37:42.084Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko)'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-30s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:38:10.571727+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-30s.wav","run":1,"audioSeconds":31.38,"inferenceMs":28449.8,"ttftMs":1315.8,"partials":57,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na ca'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-30s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:38:44.141896+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-30s.wav","run":2,"audioSeconds":31.38,"inferenceMs":32909,"ttftMs":1439.5,"partials":57,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na casa'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-30s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:39:17.814567+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-30s.wav","run":3,"audioSeconds":31.38,"inferenceMs":33026.7,"ttftMs":1321,"partials":57,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na casa'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-60s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:40:20.067049+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-60s.wav","run":1,"audioSeconds":63.18,"inferenceMs":61565.1,"ttftMs":1717,"partials":113,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na cas'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-60s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:42:44.388907+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-60s.wav","run":2,"audioSeconds":63.18,"inferenceMs":143634.4,"ttftMs":1669.3,"partials":113,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na '
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /audio/dataset-60s.wav HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+[2026-12-07T15:43:54.655252+00:00] report: b'{"kind":"run","mode":"full","file":"dataset-60s.wav","run":3,"audioSeconds":63.18,"inferenceMs":69576.7,"ttftMs":1891.9,"partials":113,"text":"segunda informa\xc3\xa7\xc3\xb5es ele estava na c'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:43:55.689932+00:00] report: b'{"kind":"done","files":["dataset-30s.wav","dataset-60s.wav"],"runs":3,"mode":"full","t_wall":"2026-12-07T15:43:55.684Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 '
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - "GET /bench.html?files=dataset-60s.wav,tts-technical.wav&runs=3&mode=full HTTP/1.1" 200 -
+[2026-12-07T15:49:40.468475+00:00] report: b'{"kind":"probe","hasGPU":true,"adapter":true,"info":{"vendor":"arm","device":"","architecture":"gen-5","description":"","isFallbackAdapter":false},"adapterInfoErr":"TypeError: adap'
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+[2026-12-07T15:49:40.472981+00:00] report: b'{"kind":"deviceLost","reason":"destroyed","message":"Device was destroyed.","t_wall":"2026-12-07T15:49:40.467Z","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, '
+127.0.0.1 - "POST /report HTTP/1.1" 204 -
+127.0.0.1 - "GET /src/worker.js HTTP/1.1" 304 -
+127.0.0.1 - "GET /src/shared.js HTTP/1.1" 304 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - "GET /bench.html HTTP/1.1" 200 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -
+127.0.0.1 - code 404, message File not found
+127.0.0.1 - "GET /health HTTP/1.1" 404 -

@@ -1,0 +1,40 @@
+=== data ===
+2026-12-07T15:30:09Z
+=== kernel/android ===
+6.6.163-EronXCore-OSS-Kernel
+17
+37
+=== load/temp ===
+16.46 16.30 15.76 9/5859 5384
+cpu-big=53701 soc=48332 gpu2=48877
+=== RAM ===
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       6.8Gi       666Mi        51Mi       4.0Gi       3.9Gi
+Swap:           11Gi       2.1Gi       9.9Gi
+MemAvailable:    4057240 kB
+SwapTotal:      12582908 kB
+SwapFree:       10329192 kB
+=== Chrome/WebView ===
+    versionName=158.0.8127.107
+  Current WebView package (name, version): (com.google.android.webview, 160.0.8195.6)
+=== foreground/top ===
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+1082      5398  300  0.1 11018924 12568 ?      Sl   12:30   0:00 /apex/com.android.art/bin/artd
+10396     2017 46.7  6.6 45862056 743120 ?     Sl   12:24   2:24 com.openai.chatgpt
+alarm     1451 20.6  0.5 13355948 63620 ?      S<l  Dec06 180:31 /system/bin/surfaceflinger
+10338     2797 10.0  3.9 20121568 438360 ?     Sl   Dec06  87:57 com.android.systemui
+10386    11057  7.7  1.7 18069756 190108 ?     S<l  10:39   8:33 com.termux
+alarm     1370  7.1  0.0 11495080 7844 ?       Sl   Dec06  62:54 /vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+10392    20010  6.7  1.8 17974056 202564 ?     S<l  11:21   4:36 ly.anoma.hex
+10423    10463  5.5  4.2 45678756 471640 ?     Sl   10:39   6:09 com.facebook.aura
+alarm     2348  4.0  7.2 25065816 808656 ?     S<Ll Dec06  35:40 system_server
+root      1602  3.4  0.0      0     0 ?        S    Dec06  30:05 [mali-gpuq-kthread]
+alarm      708  3.3  0.0 11022440 5376 ?       Sl   Dec06  29:20 /system/bin/hw/android.system.suspend-service
+=== ferramentas ===
+/usr/bin/python3
+pip not found
+/usr/bin/ffmpeg
+/usr/bin/git
+/usr/bin/curl
+Python 3.14.10
+ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers

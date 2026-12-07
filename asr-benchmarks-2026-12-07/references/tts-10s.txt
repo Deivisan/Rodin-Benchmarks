@@ -1,0 +1,1 @@
+Hoje eu vou testar a transcrição de voz no Android. O modelo precisa reconhecer português brasileiro com rapidez, mesmo quando aparecem termos técnicos como Vulkan e ONNX Runtime durante a fala.
