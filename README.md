@@ -1,44 +1,35 @@
 # Rodin Benchmarks
 
-Benchmarks e investigações de hardware relatadas e reproduzíveis do **POCO X7 Pro (rodin)** —
-MediaTek Dimensity 8400-Ultra (MT6899), Mali-G720 MC7, NPU/APU MediaTek de 8ª geração —
-mais um legado claramente separado do POCO X5 5G.
+O que dá para rodar **no POCO X7 Pro** com qualidade suficiente para usar de verdade?
+São três perguntas diferentes: quanto o motor processa, se o modelo acerta a tarefa e se o aparelho sustenta a carga. Nenhuma se responde só com tokens por segundo.
 
-Mantido por Deivison Santana ([**@Deivisan**](https://github.com/Deivisan)). Textos em PT-BR.
+**Revisão de 16/12/2026** · [Auditoria dos resultados e binários](docs/auditoria-2026-12-16.md) · [Protocolo e casos de teste](docs/protocolo-rodin.md) · [Pendências](https://github.com/Deivisan/Rodin-Benchmarks/issues) · [O que mudou](CHANGELOG.md)
 
-## Índice
+> **Antes de repetir:** a sessão ASR de 07/12 foi interrompida após aquecimento e reinício. O registro chegou a 94,211 °C no sensor de CPU. O script histórico não interrompe a inferência se o sensor falhar. Não repetir carga longa nem ensaio em todos os núcleos sem validar a proteção térmica. Esta revisão analisou arquivos e fontes públicas, sem executar novos testes no telefone.
 
-| Pasta | Conteúdo | Data / condições |
+## O que já se mediu
+
+| Caminho | Resultado histórico | O que isso não prova |
 |---|---|---|
-| [`apu-npu-investigation-2026-12-05/`](apu-npu-investigation-2026-12-05/) | Investigação completa da NPU/APU via NNAPI: hardware/drivers, runtime/SDK NeuroPilot, matriz de ops, compatibilidade de modelos, GGUF/llama.cpp, benchmarks NNAPI/MNN/ncnn + logs e fontes dos probes C | 2026-12-05 · kernel 6.6.144, Android 17 + chroot Arch |
-| [`hardware-audit-2026-12-07/`](hardware-audit-2026-12-07/) | Auditoria completa de hardware e IA: inventário medido (CPU/GPU/RAM/sistema), reverificação NNAPI e Vulkan, investigação Nemotron 3.5 ASR PT-BR e motores ASR alternativos, com evidências brutas | 2026-12-07 · kernel 6.6.163; carga de fundo alta (~15) declarada no relatório |
-| [`drivers-backup-manifest/`](drivers-backup-manifest/) | README + `MANIFEST-sha256.txt` do pacote local de drivers/binários (probes APU, ICD Vulkan Mali, llama-bench, builds ncnn/MNN) coletado antes da troca de ROM | 2026-12-06 · os binários (226 MB, incl. libs vendor proprietárias) **não** são redistribuídos aqui |
-| [`legacy-poco-x5-2026-03-13/`](legacy-poco-x5-2026-03-13/) | ⚠️ **Outro aparelho:** POCO X5 5G (Snapdragon 695, Adreno 619) — sysbench/memória/runtimes e baseline pré-kernel. Não mistura com os resultados do rodin | 2026-03-13 · moonstone |
+| CPU · [llama-bench, 05/12](apu-npu-investigation-2026-12-05/evidence/benchmarks.txt) | Qwen3.5-0.8B Q4_K_M, 8 threads: **104,29 tok/s** no prefill de 64 tokens e **24,39 tok/s** na geração de 32 | Tempo até a primeira palavra no chat, ferramenta correta, 2B ou outra versão |
+| NPU · [FC quantizada, 05/12](apu-npu-investigation-2026-12-05/06-benchmarks.md) e [07/12](hardware-audit-2026-12-07/evidence-nnapi-rerun-2026-12-07.txt) | MDLA 443 GOPS no controle e mediana de 647 na segunda sessão. Matriz fixa, 128 linhas. | LLM via NeuroPilot, equivalência numérica completa ou ganho por token. Com uma linha o ganho não foi consistente. |
+| CPU · [MNN](apu-npu-investigation-2026-12-05/08-backend-benchmarks.md) | Qwen3-0.6B: pp64 53,73 e tg32 11,98 tok/s. No ensaio combinado: 141,12 e 17,80. | Comparação direta com outro modelo ou com testes separados |
+| GPU · [ncnn/Vulkan](apu-npu-investigation-2026-12-05/08-backend-benchmarks.md) | CNN executou no Mali-G720 MC7; o LLM sintético travou. O teste sintético de CPU entregou 0,18 tok/s de decode. | Que todo LLM Vulkan falha ou que a GPU vence a CPU |
+| Voz PT-BR · [ASR parcial](asr-benchmarks-2026-12-07/STATUS-PARCIAL.md) | Nemotron 3.5 ASR INT4 no WebGPU e Parakeet TDT v3 INT8 na CPU. Em uma amostra de ~60 s, WER 18,40% e 10,40%, respectivamente. | Ranking geral de ASR, consumo sustentado ou resultado do Whisper |
 
-## Resultados principais (rodin)
+## Mapa dos registros
 
-| Teste | Resultado medido | Fonte |
-|---|---|---|
-| NNAPI `FULLY_CONNECTED` int8 128×2048×2048 — `mtk-mdla_shim` | **443 GOPS** (2,42 ms/op), ~7,5–13,6× a CPU de referência; `apu_ipi` sobe só nos shims MediaTek | 2026-12-05 |
-| NNAPI FC int8 (reverificação) | mediana **647 GOPS** vs 126 GOPS CPU-ref, sob carga de fundo | 2026-12-07 |
-| llama.cpp CPU — Qwen3.5-0.8B Q4_K_M, 8 threads | prefill **104,3 tok/s** · decode **24,4 tok/s** | 2026-12-05 |
-| MNN CPU — Qwen3-0.6B | 53,7/12,0 tok/s; com `-pg` 141,1/17,8 tok/s | 2026-12-05 |
-| ncnn Vulkan CNN — Mali-G720 | squeezenet 19,1 ms · mobilenet 30,2 ms · googlenet 41,9 ms | 2026-12-05 |
-| ncnn Vulkan LLM / CPU LLM | ❌ trava no Mali (`futex_wait`) / decode 0,18 tok/s (sintético) | 2026-12-05 |
-| FP32 na MDLA · dims dinâmicas · INT4 via NNAPI | ❌ não suportado | 2026-12-05 |
-| ASR local (whisper/Nemotron/sherpa) | ❓ não executado no aparelho — sem binário/modelo/áudio de teste; viabilidade investigada no relatório de 2026-12-07 | 2026-12-07 |
+| Pasta | Escopo |
+|---|---|
+| [Investigação da NPU/APU, 05/12](apu-npu-investigation-2026-12-05/README.md) | Android 17 e Arch Linux ARM em chroot, kernel 6.6.144. Probes C, NNAPI, SDK, MNN, ncnn e llama.cpp. |
+| [Manifesto de drivers, 06/12](drivers-backup-manifest/README.md) | [Hashes](drivers-backup-manifest/MANIFEST-sha256.txt) do inventário anterior à troca de ROM. Não redistribui drivers proprietários. |
+| [Auditoria de hardware, 07/12](hardware-audit-2026-12-07/RELATORIO-2026-12-07.md) | Kernel 6.6.163, carga de fundo alta. O trecho sobre voz antecede o laboratório ASR. |
+| [Preparação, 07/12](tools/PREPARACAO.md) | Versões e hashes dos pacotes preparados. Disponibilidade não equivale a execução. |
+| [Laboratório ASR, 07/12](asr-benchmarks-2026-12-07/STATUS-PARCIAL.md) | [Ambiente](asr-benchmarks-2026-12-07/DEVICE-ENVIRONMENT.md), [corpus](asr-benchmarks-2026-12-07/AUDIO-CORPUS.md) e medições parciais. |
+| [Legado POCO X5 5G](legacy-poco-x5-2026-03-13/) | Snapdragon 695 / Adreno 619. Não entra nas tabelas do Rodin. |
 
-## Como reproduzir
+## Próxima decisão
 
-Os comandos exatos, versões (HAL NNAPI 8.2.6, kernel, feature level), fontes dos probes
-(`evidence/probes/*.c`) e logs brutos estão em cada pasta. Comece por:
+Começar com CPU, 0,8B como referência e 2B como candidato. Primeiro verificar a resposta e quando **não** chamar uma ferramenta. Só então comparar tempo e memória com Vulkan. Para a NPU, o próximo passo é validar um grafo pequeno e saídas não saturadas, não converter todo o modelo às cegas.
 
-- [`hardware-audit-2026-12-07/RELATORIO-2026-12-07.md`](hardware-audit-2026-12-07/RELATORIO-2026-12-07.md) — relatório consolidado A–K
-- [`apu-npu-investigation-2026-12-05/README.md`](apu-npu-investigation-2026-12-05/README.md) — resumo executivo da NPU
-
-## Notas de método
-
-- Números são **fim a fim** (incluem binder/HAL/cópias), não apenas o array de MACs.
-- Resultados sem controle de temperatura/carga são ordens de grandeza — cada documento declara suas condições.
-- Alegações de terceiros (cards de modelo, provedores de nuvem) são marcadas como tal e não são resultados deste repositório.
-- Binários vendor proprietários (MediaTek) não são redistribuídos; apenas hashes e documentação.
+[Protocolo para a próxima rodada](docs/protocolo-rodin.md) · [Deivison Santana](https://github.com/Deivisan)
