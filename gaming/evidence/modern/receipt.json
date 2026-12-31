@@ -52,7 +52,7 @@
         ]
       },
       "previous_partial_package": "wineboot failed or timed out with a cut-down subset; superseded",
-      "limitations": "EGL/WGL warnings; no Windows GUI, gameplay, D3D or FPS established"
+      "limitations": "EGL/WGL warnings in console phase; does not establish gameplay, D3D or FPS"
     },
     "dolphin_core_abi": {
       "status": "PASS",
@@ -85,6 +85,35 @@
     },
     "dxvk_vkd3d": {
       "status": "NOT_TESTED"
+    },
+    "wine_pe64_win32_wayland": {
+      "status": "PASS",
+      "fixture": "pe64-gui.exe",
+      "exit_code": 48,
+      "actual_title": "Rodin W2 PE64 - Wayland canary",
+      "wine_driver": "winewayland.drv",
+      "wire_events_from_pe_process": [
+        "xdg_toplevel.set_title",
+        "wl_shm.create_pool"
+      ],
+      "output": "private native Phoc/pixman, HEADLESS-1, 480x272",
+      "screenshot_sha256": "6ea0d6369d9579d267ab3e45b5103c99f0566c649ac20c16cfe6b4f281cecf39",
+      "expected_content": "Window title and decorations with intentionally empty white client area",
+      "fresh_prefix": false,
+      "resource_profile": {
+        "cpu_quota_percent_one_cpu": 95,
+        "affinity": "0-2",
+        "events": {
+          "fixture_timer_ms": 8000,
+          "sampled_soc_max_c": 51.276,
+          "sampled_battery_max_c": 35.3
+        }
+      },
+      "xwayland": false,
+      "gpu_device": false,
+      "gameplay": false,
+      "framerate_fps": null,
+      "frametime_ms": null
     }
   },
   "sustained_game_fps": null,
