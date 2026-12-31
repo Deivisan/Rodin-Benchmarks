@@ -29,7 +29,7 @@ O perfil em JSON é uma lista verificável de ajustes, não um arquivo de config
 | `glmark2-phong` | glmark2 2023.01, cena `shading:shading=phong` GLES | comando pinado, teste físico pendente; comparação entre motores não usa a pontuação do vkmark |
 | `mgba-canary` | mGBA/RetroArch + barras RGB originais | smoke visual independente, não prova performance |
 | `gamecube-wii`, `ps2`, `switch` | Dolphin, Play!, estudo homebrew libnx | pendentes: runtime, carga, compatibilidade e execução; nada de ROM/keys/firmware de terceiros |
-| `wine-d3d11`, `wine-d3d12` | sokol texcube/DXVK, vkd3d-proton demo; PE x86-64, Wine + Box64 ou FEX | candidatos com fontes pinadas; faltam PE, execução e prova de backend; não equivalem ao Vulkan nativo |
+| `wine-d3d11`, `wine-d3d12` | sokol texcube/DXVK, vkd3d-proton demo; PE x86-64, Wine + Box64 ou FEX | candidatos com fontes pinadas; PE console passou; faltam PE gráficos, execução 3D e prova de backend; não equivalem ao Vulkan nativo |
 | `android-apk` | [SuperTuxKart 1.5](https://github.com/supertuxkart/stk-code/releases/tag/1.5) ARM64, replay Black Forest | [protocolo e adaptador Waydroid](https://github.com/Deivisan/rodin-mobile-shell/blob/e547b2b97cb07d1b90a04066577e40c2f969b0b0/research/waydroid-stk-benchmark.md), ainda sem execução física. Mesmo APK/replay por SHA |
 
 Os hashes, referências e estados estão em [suite-v1.json](suite-v1.json). Nenhum APK, firmware ou executável de terceiro está redistribuído no Git. Para reconstruir o EBOOT, use [PSPDEV v20261203](https://github.com/pspdev/pspdev/releases/tag/v20261203) (asset x86_64 do manifesto) e `workloads/psp/rebuild.sh arquivo.tar.gz /tmp/meu-EBOOT.PBP`. O script valida a entrada e exige saída idêntica.
@@ -73,4 +73,4 @@ python3 rodin_bench.py summarize out/arch-*.json out/android-*.json \
 
 **Prova no hardware:** [PPSSPP com Sky Hopper e canário mGBA no Rodin .166](evidence/native/README.md) (Wayland, llvmpipe; sem estimativa de FPS).
 
-**Rodin real, emulação moderna e Wine:** [resultados e como reproduzir](evidence/modern/README.md). Box64 dinâmico e o loader Wine 11.23 iniciaram; Dolphin carregou como core. Não houve frame PS2, GameCube ou Windows validado, portanto não há FPS dessas linhas.
+**Rodin real, emulação moderna e Wine:** [resultados e como reproduzir](evidence/modern/README.md). Box64 dinâmico e **PE Windows x86-64 de console via Wine 11.23** passaram; Dolphin carregou como core. Não houve frame PS2, GameCube ou Windows validado, portanto não há FPS dessas linhas.

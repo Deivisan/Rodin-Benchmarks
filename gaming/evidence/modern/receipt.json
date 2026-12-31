@@ -6,9 +6,9 @@
     "host_arch": "aarch64",
     "graphics": "private Wayland; llvmpipe; no DRI/Mali nodes",
     "physical_panel": false,
-    "cpu_quota_percent_one_cpu": 85,
-    "peak_sampled_soc_c": 52.151,
-    "peak_sampled_battery_c": 35.2
+    "peak_sampled_soc_c": 61.78,
+    "peak_sampled_battery_c": 35.2,
+    "cpu_quota_percent_one_cpu_initial_probe": 85
   },
   "results": {
     "box64_dyn_elf64": {
@@ -26,11 +26,33 @@
       "ntdll_so_loaded": true
     },
     "wine_pe64_console": {
-      "status": "BLOCKED",
-      "expected_stdout": "RODIN_W2_PE64_OK",
-      "expected_exit_code": 46,
-      "observed_success_marker": false,
-      "last_try": "Wine bootstrap of partial disposable prefix exceeded 28 s scope; required system setup inputs missing. Earlier attempts returned 53."
+      "status": "PASS",
+      "stdout": "RODIN_W2_PE64_OK",
+      "exit_code": 46,
+      "fixture": "pe64-console.exe",
+      "wine_backend": "full official x86_64 Wine 11.23 plus matching libgcc under native ARM64 Box64",
+      "resource_profile": {
+        "cpu_quota_percent_one_cpu": 95,
+        "affinity": "0-2",
+        "memory_max_mib": 950,
+        "tasks_max": 150,
+        "runtime_limit_s": 64,
+        "sampled_soc_max_c": 61.78,
+        "sampled_battery_max_c": 35.2
+      },
+      "prefix": "fresh disposable win64; private Phoc headless, pixman; no display/input/sound/GPU nodes or network",
+      "staging": {
+        "archive_bytes": 81060631,
+        "extracted_mib_approx": 531,
+        "roots": [
+          "usr/bin/wine",
+          "usr/bin/wineserver",
+          "usr/lib/wine",
+          "usr/share/wine"
+        ]
+      },
+      "previous_partial_package": "wineboot failed or timed out with a cut-down subset; superseded",
+      "limitations": "EGL/WGL warnings; no Windows GUI, gameplay, D3D or FPS established"
     },
     "dolphin_core_abi": {
       "status": "PASS",

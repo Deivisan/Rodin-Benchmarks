@@ -47,11 +47,15 @@
     },
     {
       "path": "evidence/modern/receipt.json",
-      "sha256": "ba7aeb4ec84a10708ed9a99569c0b59a5e1ffad5bbf38f9cc8bcdd5781c45a4b"
+      "sha256": "565e6e01150901d15de794f9822faea404ec895e24c543d7b03873308a552859"
     },
     {
       "path": "tools/rodin-native/modern-loaders.sh",
       "sha256": "4368821d9026d8cace73b9c639ac184ff43071d883e3e4f1514aad951224b619"
+    },
+    {
+      "path": "evidence/modern/refresh.json",
+      "sha256": "a9cddfa32ae00b513c3736a1a523b6afa5b1d7085ef76d05236b7618e63995a0"
     }
   ],
   "toolchains": {
@@ -172,7 +176,7 @@
         "box64": "585183f5d39a8d19a62ca65f8f7ac8d5acda6703",
         "fex": "89de358992ff7d14a789010f320d067866d9697d"
       },
-      "notes": "ELF64 dinâmico e loader Wine x86-64 passaram no Rodin; o PE console não completou. Sem janela PE, D3D11 ou FPS.",
+      "notes": "ELF64 dinâmico e PE64 console via Wine 11.23/Box64 passaram no Rodin. Sem janela PE, D3D11 ou FPS Windows.",
       "native_preflight": "evidence/modern/receipt.json"
     },
     "wine-d3d12": {

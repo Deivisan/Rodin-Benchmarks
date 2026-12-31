@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "collected": "2026-12-31 UTC",
+  "device": "Rodin / MT6899 / native Arch .166",
+  "read_only": true,
+  "physical_output": {
+    "connector": "DSI-1",
+    "size": [
+      1220,
+      2712
+    ],
+    "modes_driver_advertised_hz": [
+      60,
+      90,
+      120
+    ],
+    "preferred_hz": 60,
+    "wayland_selected_hz": 60.0,
+    "connector_status": "connected",
+    "enabled": "disabled",
+    "crtc_active": false,
+    "physical_refresh_actually_measured_hz": null
+  },
+  "general_virtual_output": {
+    "name": "Virtual-1",
+    "size": [
+      1024,
+      768
+    ],
+    "advertised_hz": 60.004
+  },
+  "psp_test_private_output": {
+    "size": [
+      480,
+      272
+    ],
+    "protocol_reported_hz": 0.0,
+    "meaning": "no refresh specified by the private headless compositor; not a physical timing measurement"
+  },
+  "ppsspp_sky_hopper": {
+    "run": "existing gameplay HUD receipt, not rerun",
+    "backend": "OpenGL on llvmpipe",
+    "psp_scale": 1,
+    "frameskip": 0,
+    "automatic_frameskip": false,
+    "host_verticalsync_ini_override": null,
+    "host_verticalsync_version_default": true,
+    "normal_guest_nominal_hz": 60,
+    "normal_guest_vblank_ms": "1001 / 60",
+    "game_simulation_dt_s": "1 / 60",
+    "game_waits_vblank": true,
+    "fps_hud_instant": 58.0,
+    "measured_max_throughput_fps": null,
+    "source": {
+      "game_commit": "4366d2f196c4cf45f415bf47a097f5bc96c7ab25",
+      "rust_psp_commit": "ad92131218406308170a3344786865415aef2995",
+      "emulator_tag": "v1.20.4"
+    }
+  }
+}
