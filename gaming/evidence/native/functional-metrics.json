@@ -1,0 +1,28 @@
+{
+  "psp_ge": {
+    "unique_colors": [
+      80985,
+      91624,
+      97849
+    ],
+    "pixels_changed_between_samples": [
+      130560,
+      130560
+    ],
+    "decoded_rgb_sha256": [
+      "a726918182903b718665081573e4d863904b2c87c2284a17ca181592c02b48b2",
+      "155ef9571b4e5b9fb1e64b2825e3bb384c5739c8e90e37c575779f378cafeb76",
+      "53edabc21bdd7bf4bd84b037d5fc8446cd46e3e901829c47efe487334eaa8664"
+    ]
+  },
+  "mgba": {
+    "center_span_matching_pixels": {
+      "red": 280,
+      "green": 280,
+      "blue": 280
+    },
+    "decoded_rgb_sha256": "dd656c86f52af9d39754e8c72c54dc45f022e349e1943e0804fb3d5d76acaf5c"
+  },
+  "fps": null,
+  "p95_frametime_ms": null
+}

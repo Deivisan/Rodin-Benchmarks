@@ -70,3 +70,5 @@ python3 rodin_bench.py summarize out/arch-*.json out/android-*.json \
 - `--axis stack` deixa driver/WSI/shell variar como parte da experiência fim a fim. Use `--same-driver` se a intenção for fixar a implementação e o driver, ou `--axis shell` para comparar só shells numa pilha. `--axis backend` mede APIs/driver em uma pilha com mesma carga, não compara scores vkmark × glmark2.
 - Se só há número na tela ou exportador incompatível, mantenha `not-tested` no placar. Replays, checksums e dumps brutos podem ficar em `out/`; publique apenas recibos sanitizados e microbenchmarks que possam ser redistribuídos.
 - Teste de bancada: `python3 -m unittest discover -s tests -v`. Para os próximos consoles, primeiro fixar fonte, binário, cenário, replay/entrada e contrato de medição; só depois incluir números.
+
+**Prova no hardware:** [PPSSPP com Sky Hopper e canário mGBA no Rodin .166](evidence/native/README.md) (Wayland, llvmpipe; sem estimativa de FPS).
