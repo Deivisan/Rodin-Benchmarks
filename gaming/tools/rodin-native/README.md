@@ -24,3 +24,12 @@ systemd-run --quiet --wait --pipe --collect --unit="rodin-emu-check-$(date +%s%N
 Arquivo `results/renderer.log`: sonda SDL no mesmo isolamento. A captura é feita pelo grim unicamente no socket privado da sessão. A sandbox não recebe áudio, rede, /dev/dri, /dev/mali0, /dev/input, HOME real, bus de sessão pessoal ou front-end X11. A supervisão em espaço de usuário aborta se sensores faltarem ou vierem inválidos, por subida rápida sustentada ou ao atingir 90 °C no SoC / 39 °C na bateria; esses números foram limites operacionais do ensaio, **não** limites validados pelo fabricante. A amostragem a cada 2 s não captura todo pico instantâneo.
 
 Antes de chamar de PASS: confirmar o boot no log, inspecionar o conteúdo renderizado (não só screenshot de menu), conferir hashes, renderer e diferenças observadas; liberar o lease no fim. Não publique logs crus, identificadores privados nem papel de parede de terceiros.
+
+
+Na partida `sky`, o PPSSPP desenha FPS e gráfico de frametime por conta própria. `WAYLAND_DEBUG=client` é ativado **só** no processo do jogo dessa sessão isolada; o log cru é local e não deve ser publicado. Na bancada, extraia somente a série anonimizada:
+
+```sh
+python gaming/tools/wayland_commit_series.py "$D/results/sky.log" commits.csv >summary.json
+```
+
+O extrator seleciona o único toplevel, descarta commits sem buffer novo ou anteriores à primeira tecla e rejeita timestamps não crescentes. A série não equivale ao FPS emulado nem à apresentação na tela física.

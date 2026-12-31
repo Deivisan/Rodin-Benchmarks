@@ -29,7 +29,7 @@ test -S "$rt/$S"
 export XDG_RUNTIME_DIR="$rt" WAYLAND_DISPLAY=$S
 env -u DISPLAY wayland-info >"$D/results/protocols.log" 2>&1
 BASE=(bwrap --die-with-parent --new-session --unshare-all --clearenv --uid 1000 --gid 1000 --ro-bind /usr/bin /usr/bin --ro-bind /usr/lib /usr/lib --dir /usr/share --ro-bind-try /usr/share/fonts /usr/share/fonts --ro-bind-try /usr/share/locale /usr/share/locale --ro-bind-try /usr/share/drirc.d /usr/share/drirc.d --ro-bind-try /usr/share/libdrm /usr/share/libdrm --ro-bind-try /usr/share/glvnd /usr/share/glvnd --ro-bind-try /usr/share/X11/xkb /usr/share/X11/xkb --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 --proc /proc --dev /dev --tmpfs /tmp --dir /etc --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /etc/fonts /etc/fonts --bind "$rt" /rt --bind "$D/home" /home/lab --ro-bind "$P" "$P" --ro-bind "$D/EBOOT.PBP" /qa/EBOOT.PBP --ro-bind "$A/usr/share/ppsspp" /usr/share/ppsspp --setenv PATH /usr/bin:/bin --setenv HOME /home/lab --setenv XDG_RUNTIME_DIR /rt --setenv WAYLAND_DISPLAY "$S" --setenv XDG_SESSION_TYPE wayland --setenv LANG C --setenv SDL_VIDEODRIVER wayland --setenv SDL_AUDIODRIVER dummy --setenv SDL_VIDEO_DRIVER wayland --setenv SDL_AUDIO_DRIVER dummy --setenv LIBGL_ALWAYS_SOFTWARE 1 --setenv GALLIUM_DRIVER llvmpipe --setenv LP_NUM_THREADS 1 --ro-bind "$D/probe.py" /qa/probe.py --ro-bind "$D/SkyHopper.EBOOT.PBP" /qa/SkyHopper.PBP --ro-bind-try /usr/share/mime /usr/share/mime --ro-bind-try /usr/share/icons /usr/share/icons --ro-bind-try /usr/share/glycin-loaders /usr/share/glycin-loaders --ro-bind-try /usr/share/gtk-3.0 /usr/share/gtk-3.0 --ro-bind-try /usr/share/glib-2.0 /usr/share/glib-2.0 --ro-bind /usr/lib/libdecor/plugins-1/libdecor-cairo.so /decor/libdecor-cairo.so --setenv LIBDECOR_PLUGIN_DIR /decor --setenv MESA_SHADER_CACHE_DISABLE true --setenv LD_LIBRARY_PATH "$P/ppsspp-libs" --setenv XDG_DATA_DIRS "$A/usr/share:/usr/share")
-printf '[Graphics]\nGPUBackend = 0 (OPENGL)\nInternalResolution = 1\n[Sound]\nEnable = False\n' >"$D/ppsspp.ini"
+printf '[General]\nDebugOverlay = 2\n[Graphics]\niShowStatusFlags = 2\nFrameSkip = 0\nAutoFrameSkip = False\nGPUBackend = 0 (OPENGL)\nInternalResolution = 1\n[Sound]\nEnable = False\n' >"$D/ppsspp.ini"
 mkdir -p "$D/home/.config/ppsspp/PSP/SYSTEM"; cp "$D/ppsspp.ini" "$D/home/.config/ppsspp/PSP/SYSTEM/ppsspp.ini"
 "${BASE[@]}" -- /usr/bin/python3 /qa/probe.py >"$D/results/renderer.log" 2>&1
 [[ "$#" -ge 1 && "$#" -le 3 ]] || exit 2
@@ -44,7 +44,8 @@ for what in "$@"; do
    # Announce one continuous virtual keyboard *before* the Wayland app binds seat.
    wtype -s 5500 -P z -s 170 -p z -s 280 -P z -s 110 -p z -s 280 -P z -s 110 -p z -s 320 -P Right -s 650 -p Right -s 300 -P z -s 80 -p z >"$D/results/sky-input.log" 2>&1 & inputpid=$!
  fi
- "${BASE[@]}" -- "${CMD[@]}" >"$D/results/$what.log" 2>&1 & app=$!
+ if [[ "$what" == sky ]]; then _trace=(--setenv WAYLAND_DEBUG client); else _trace=(); fi
+ "${BASE[@]}" "${_trace[@]}" -- "${CMD[@]}" >"$D/results/$what.log" 2>&1 & app=$!
  for j in 1 2 3; do
   if [[ "$what" == sky ]]; then if [[ "$j" == 1 ]]; then sleep 5.7; else sleep .23; fi; else sleep 2; fi; kill -0 "$app" 2>/dev/null || { echo "$what exited early" >&2; exit 1; }
   timeout 4 grim -o HEADLESS-1 "$D/results/$what-$j.png"

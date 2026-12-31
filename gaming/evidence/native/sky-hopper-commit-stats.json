@@ -1,0 +1,13 @@
+{
+  "domain": "Wayland client: non-null buffer attach followed by commit on one xdg_toplevel",
+  "window": "first virtual key press until end of traced app; starts after setup/menu",
+  "samples": 46,
+  "intervals": 45,
+  "span_ms": 830.514,
+  "p50_ms": 16.117,
+  "p95_ms": 31.975,
+  "p99_ms": 49.659,
+  "physical_present_fps": null,
+  "gpu_time_ms": null,
+  "sustained_game_fps": null
+}

@@ -1,6 +1,13 @@
 # Emulação no Rodin: primeiro jogo PSP em execução
 **31/12/2026 UTC · POCO X7 Pro (MT6899) · Arch Linux ARM nativo · kernel 6.6.166.** Não há QEMU neste ensaio. O telefone executou o emulador e gerou os pixels; o PC apenas preparou materiais, coordenou a sessão e recolheu os PNGs.
 
+### FPS e frametime dentro da partida
+![Robô pulando com o contador FPS: 58.0 e o gráfico nativo de tempos do PPSSPP](rodin-sky-hopper-hud.png)
+
+**58,0 FPS** é a leitura instantânea que o **PPSSPP** desenhou enquanto o personagem estava no ar (27 pontos). O gráfico também é do emulador, sem edição do PNG: *General → DebugOverlay=2* e *Graphics → iShowStatusFlags=2*; as linhas de referência no gráfico são 16,7 e 33,3 ms ([código dessa versão](https://github.com/hrydgard/ppsspp/blob/v1.20.4/UI/DebugOverlay.cpp)). Mesma carga Sky Hopper v0.2, saída virtual e resolução interna 1× (480×272), frameskip/auto-frameskip desligados, OpenGL por **llvmpipe**, quota de 85% de uma CPU, áudio desligado. Não foi uma prova da Mali, de FPS mínimo ou de velocidade sustentada.
+
+Em separado, o trace da aplicação registrou **46 commits de buffers novos**, 45 intervalos em **830,514 ms** desde o primeiro ao último commit observado depois da primeira tecla que inicia a corrida. Mediana **16,117 ms**, p95 **31,975 ms**, p99 **49,659 ms** (nearest rank; p99 aqui é o máximo de apenas 45 intervalos). É cadência de **submissão do cliente Wayland**, não tempo de GPU, nem confirmação de apresentação no painel. A instrumentação e a captura também podem afetar a cadência. Não dá para caracterizar jogos pesados com esta amostra. [CSV dos intervalos](sky-hopper-commit-series.csv) · [Resumo JSON](sky-hopper-commit-stats.json) · [extrator e critérios](../../tools/wayland_commit_series.py).
+
 | Sky Hopper: salto durante a partida | Fim de outra tentativa |
 |:---:|:---:|
 | ![Robô no ar entre plataformas flutuantes](rodin-sky-hopper-gameplay.png) | ![Menu de nova tentativa com 94 pontos](rodin-sky-hopper-result.png) |
