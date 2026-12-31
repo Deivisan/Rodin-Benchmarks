@@ -60,6 +60,46 @@
     {
       "path": "evidence/modern/win32-canary.png",
       "sha256": "6ea0d6369d9579d267ab3e45b5103c99f0566c649ac20c16cfe6b4f281cecf39"
+    },
+    {
+      "path": "evidence/modern/tiny-vulkan/pace60.csv",
+      "sha256": "46b0b2251938dfaa7f733b07e79ba3ad848f0db7000ebaa5afef565da13bf106"
+    },
+    {
+      "path": "evidence/modern/tiny-vulkan/receipt.json",
+      "sha256": "0537712e5431348ae971574c5bfe77849a3d67b9dc7276cc881fc919a2b5feae"
+    },
+    {
+      "path": "evidence/modern/tiny-vulkan/uncapped.csv",
+      "sha256": "c8a5b957ad255c72e02695af6d1ffd0c20553fcd0a95e37f84b6500f6f9b9d9f"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/README.md",
+      "sha256": "50b8746abc38dcc2abf3320242a98d527f8b7fd8a1b2925bfe2476fbe2fae717"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/bench.c",
+      "sha256": "47daff83b13dbab6927c5c4ca104ec70807c42768bb4a4ca7f4882adcc7d5e94"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/build-arm64.sh",
+      "sha256": "f514164582da06471d97693b808930961356992e2768230915275f18780a0f61"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/run-native.sh",
+      "sha256": "8a8d4bb21bc482b3fb9c52138163342aaede4aa5c86906feb09b2b1c5ba595e0"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/summarize.py",
+      "sha256": "b18c3d0c097f40106f14bd54242a67df3d8b72c855bdb725c098945bbd2c9c83"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/tri.frag",
+      "sha256": "fd3c8b1021141b111ff0b67cd5abf8eedf4a2f138a152a413e791927a03be224"
+    },
+    {
+      "path": "workloads/native/tiny-vulkan/tri.vert",
+      "sha256": "6607c0fd9731ed8dc9d5ebfe14ede8baf03c38d8524fae8f71c3098607718483"
     }
   ],
   "toolchains": {

@@ -41,3 +41,20 @@ O [Sky Hopper](https://github.com/Danyele360/sky-hopper-psp/blob/4366d2f196c4cf4
 O gate Win32 de janela foi cumprido. O próximo alvo gráfico é um PE com cena 3D identificável, diferenciando o caminho software de DXVK/VKD3D e da Mali. Uma janela de teste estática não substitui esse resultado. Para PS2, alinhar os backends do par frontend/core antes de qualquer benchmark; para Dolphin, acrescentar o Sys correspondente ao **mesmo core**, uma carga DOL livre e checagem de quadro. Para comparar FPS, usar mesma carga, input, resolução e renderer identificado. Nenhum driver, partição, configuração de boot ou Mesa global mudou.
 
 [Play! (Libretro)](https://docs.libretro.com/library/play/) · [Dolphin (Libretro)](https://docs.libretro.com/library/dolphin/) · [Box64](https://github.com/ptitSeb/box64) · [FEX](https://github.com/FEX-Emu/FEX). A lista de possibilidades nos projetos não substitui os resultados no Rodin.
+
+## FPS sem o limitador do jogo, medido no Rodin
+
+A nova [carga Tiny Triangle](../../workloads/native/tiny-vulkan/README.md) rodou **no hardware Mali-G720 MC7**, usando o PanVK já instalado e **não** o candidato. Um alvo Vulkan de 128×128, um draw triangular, uma fence por quadro. A verificação final de cada modo leu **4.608 pixels verdes e 11.776 azuis**, incluindo centro verde e canto azul. Não é envio de comandos sem aguardar: cada quadro precisou completar sua fence antes de contar.
+
+| Ensaio de 3 s | Quadros concluídos | FPS | Submit → fence p50 / p95 / p99 |
+|---|---:|---:|---:|
+| Sem limitador do host | 22.684 | **7.561,19** | 0,129 / 0,150 / 0,154 ms |
+| Alvo artificial 60 Hz | 180 | **59,998** | 0,985 / 2,316 / 2,342 ms |
+
+O p95 entre conclusões no primeiro teste foi 0,151 ms; no modo cadenciado, 18,280 ms (p50 16,675 ms). O pico amostrado do SoC foi 48,55 °C, bateria 35,2 °C e nenhum marcador de falha de kernel no intervalo. O loader avisou que o PanVK não é uma implementação conformante neste ambiente. As temporizações incluem CPU e driver, não são timestamps exclusivos da GPU. Quota de 95% de uma CPU e afinidade a CPU0 (perfil de baixo impacto), nenhuma renderização concorrente solicitada durante os testes.
+
+- [Recibo com identificação do driver e amostras térmicas](tiny-vulkan/receipt.json).
+- [CSV cru sem limitador](tiny-vulkan/uncapped.csv) e [CSV cru de 60 Hz artificial](tiny-vulkan/pace60.csv).
+- A primeira tentativa foi descartada pelo critério de janela/contagem; os dados desta tabela vêm de uma única tentativa corrigida que cumpriu os dois modos e validou os pixels.
+
+**O resultado prova que não existe um limite universal de 60 quadros/s para a renderização offscreen dessa Mali. Não implica milhares de FPS em jogos reais.** A cena é deliberadamente pequena e tem um único quadro em voo; não há simulação, WSI, composição física, VSync real nem interpolação. Comparar VSync real on/off exige outro ensaio com swapchain; a taxa de 120 Hz anunciada pelo painel não foi selecionada ou testada.

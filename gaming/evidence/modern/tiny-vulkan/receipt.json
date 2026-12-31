@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "collected": "2026-12-31 UTC",
+  "device": "POCO X7 Pro / Rodin / MT6899",
+  "native_arch": "aarch64",
+  "native_kernel": "6.6.166-android15-8-maybe-dirty-rodin-arch1",
+  "physical_display_used": false,
+  "renderer": {
+    "device_name": "Mali-G720 MC7",
+    "vendor_id": "0x13b5",
+    "driver_version_hex": "0x6802063",
+    "device_api_reported": "1.4.0",
+    "icd_api_manifest": "1.4.363",
+    "icd_manifest_sha256": "900a7ca74477777adedfe21e8afb5bacfd6748afc8fbbd0388ef6ee48c685250",
+    "existing_dso_sha256": "5e492b2610a2a0193ff723bd74c5f433d636f814038f826c77c83dc2bc0884c2",
+    "dso": "active existing PanVK in /opt/mesa-kbase/lib/libvulkan_panfrost.so (not experimental candidate)",
+    "loader_notice": "PanVK not a conformant Vulkan implementation, testing use only"
+  },
+  "scene": {
+    "resolution": [
+      128,
+      128
+    ],
+    "format": "RGBA8 UNORM",
+    "primitive": "one green triangle (3 vertices), fullscreen blue clear",
+    "draw_calls_per_frame": 1,
+    "validation": "final framebuffer copy after timing; green center and blue corner, complete 4608/11776 pixels",
+    "frames_in_flight": 1,
+    "fence_timeout_ms": 300,
+    "warmup_frames_per_mode": 2,
+    "pipeline_cache": "disabled",
+    "simulation": null,
+    "wsi": false,
+    "interpolation": false
+  },
+  "watchdog": {
+    "cpu_quota_percent_one_cpu": 95,
+    "cpu_affinity": [
+      0
+    ],
+    "runtime_max_s_cgroup": 25,
+    "memory_limit_mib": 512,
+    "max_temp_mC_soc": 90000,
+    "max_temp_mC_battery": 39000,
+    "sample_interval_approx_ms": 200,
+    "peak_soc_mC": 48545,
+    "peak_battery_mC": 35200,
+    "thermal_sample_sequence": [
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 0,
+        "soc_mC": 45258,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 1,
+        "soc_mC": 46507,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 2,
+        "soc_mC": 46880,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 3,
+        "soc_mC": 47130,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 4,
+        "soc_mC": 47412,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 5,
+        "soc_mC": 47428,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 6,
+        "soc_mC": 47569,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 7,
+        "soc_mC": 47804,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 8,
+        "soc_mC": 47914,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 9,
+        "soc_mC": 48198,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 10,
+        "soc_mC": 48277,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 11,
+        "soc_mC": 48119,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 12,
+        "soc_mC": 48340,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 13,
+        "soc_mC": 48340,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "uncapped",
+        "sample_ordinal": 14,
+        "soc_mC": 48545,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 15,
+        "soc_mC": 43318,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 16,
+        "soc_mC": 43664,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 17,
+        "soc_mC": 43664,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 18,
+        "soc_mC": 43664,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 19,
+        "soc_mC": 43740,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 20,
+        "soc_mC": 43619,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 21,
+        "soc_mC": 43619,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 22,
+        "soc_mC": 43589,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 23,
+        "soc_mC": 43649,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 24,
+        "soc_mC": 43921,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 25,
+        "soc_mC": 43740,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 26,
+        "soc_mC": 43755,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 27,
+        "soc_mC": 43740,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 28,
+        "soc_mC": 43574,
+        "battery_mC": 35200
+      },
+      {
+        "mode": "pace60",
+        "sample_ordinal": 29,
+        "soc_mC": 43634,
+        "battery_mC": 35200
+      }
+    ],
+    "no_kernel_or_driver_change": true,
+    "no_actual_thermal_protection_claim": true
+  },
+  "measurements": {
+    "uncapped": {
+      "frames_completed": 22684,
+      "elapsed_ns": 3000055473,
+      "completed_fps": 7561.193519303968,
+      "submit_to_fence_ms": {
+        "min": 0.123461,
+        "p50": 0.128615,
+        "p95": 0.150462,
+        "p99": 0.153539,
+        "max": 3.362464
+      },
+      "between_completions_ms": {
+        "min": 0.123692,
+        "p50": 0.128616,
+        "p95": 0.150769,
+        "p99": 0.153847,
+        "max": 3.362695
+      },
+      "window_and_interpretation": "Offscreen Vulkan draw, one frame in flight, host monotonic timing. Not display present, game simulation, interpolation or exclusive GPU execution time.",
+      "raw_csv": "uncapped.csv",
+      "raw_sha256": "c8a5b957ad255c72e02695af6d1ffd0c20553fcd0a95e37f84b6500f6f9b9d9f",
+      "green_pixels": 4608,
+      "blue_pixels": 11776,
+      "termination": "time_budget",
+      "exit_code": 0,
+      "kernel_fault_marker_count": 0
+    },
+    "pace60": {
+      "frames_completed": 180,
+      "elapsed_ns": 3000096705,
+      "completed_fps": 59.9980659623437,
+      "submit_to_fence_ms": {
+        "min": 0.728232,
+        "p50": 0.985231,
+        "p95": 2.316002,
+        "p99": 2.342464,
+        "max": 2.365002
+      },
+      "between_completions_ms": {
+        "min": 12.569242,
+        "p50": 16.675091,
+        "p95": 18.280246,
+        "p99": 18.720016,
+        "max": 20.542171
+      },
+      "window_and_interpretation": "Offscreen Vulkan draw, one frame in flight, host monotonic timing. Not display present, game simulation, interpolation or exclusive GPU execution time.",
+      "raw_csv": "pace60.csv",
+      "raw_sha256": "46b0b2251938dfaa7f733b07e79ba3ad848f0db7000ebaa5afef565da13bf106",
+      "green_pixels": 4608,
+      "blue_pixels": 11776,
+      "termination": "time_budget",
+      "exit_code": 0,
+      "kernel_fault_marker_count": 0
+    }
+  },
+  "actual_vsync_off_on_comparison": null,
+  "vsync_note": "No swapchain or WSI. Uncapped is unscheduled offscreen submissions; pace60 is synthetic software schedule, never panel vsync. Panel advertised modes are a separate physical receipt.",
+  "compiler": {
+    "gcc": "16.2.0",
+    "glslang": "16.6.0",
+    "spirv_target": "Vulkan 1.0",
+    "artifact_sha256": "c6e63cedd65e20288ae6418b09dea3043e9bd45d7bd15675f8eada137c35e565",
+    "vertex_spirv_sha256": "8023ce0392f981061a6d4f18e14e3973478c03e87c756f17bca1dbea388dbc63",
+    "fragment_spirv_sha256": "7761d64208a51574e0579ef5978213799fbf448005401b90320a9e64ec2d7ba8"
+  },
+  "initial_attempt": "Rejected by window validation (initial fixed 20000-count ceiling); no valid pixels or data saved. One bounded correction to budget and explicit stop reason; no repeat after pass.",
+  "raw_log_public": false,
+  "stages_cleaned": true,
+  "gameplay_fps_maximum": null
+}
