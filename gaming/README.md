@@ -72,3 +72,5 @@ python3 rodin_bench.py summarize out/arch-*.json out/android-*.json \
 - Teste de bancada: `python3 -m unittest discover -s tests -v`. Para os próximos consoles, primeiro fixar fonte, binário, cenário, replay/entrada e contrato de medição; só depois incluir números.
 
 **Prova no hardware:** [PPSSPP com Sky Hopper e canário mGBA no Rodin .166](evidence/native/README.md) (Wayland, llvmpipe; sem estimativa de FPS).
+
+**Rodin real, emulação moderna e Wine:** [resultados e como reproduzir](evidence/modern/README.md). Box64 dinâmico e o loader Wine 11.23 iniciaram; Dolphin carregou como core. Não houve frame PS2, GameCube ou Windows validado, portanto não há FPS dessas linhas.

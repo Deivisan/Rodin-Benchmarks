@@ -32,6 +32,26 @@
     {
       "path": "evidence/psp-ge-pc-wayland.png",
       "sha256": "c4376f68505623e103fd21b13cd3df2c3ff45dc4633d33826079f19814663345"
+    },
+    {
+      "path": "workloads/ps2-gs/main.S",
+      "sha256": "2cb969bd1a1fe0ba749a5bbbb3b48997bc3d9c2830a0721746e0c9ac9646bd56"
+    },
+    {
+      "path": "workloads/ps2-gs/link.ld",
+      "sha256": "eb7f048cb1d4b844748361149cc9712efbb69acc35dd091fa10e89d4fa88b21d"
+    },
+    {
+      "path": "workloads/ps2-gs/rebuild.sh",
+      "sha256": "97fd0af204e3aa1a30adf017a85af74ef54d280bbecec14bcb9419215f9f3177"
+    },
+    {
+      "path": "evidence/modern/receipt.json",
+      "sha256": "ba7aeb4ec84a10708ed9a99569c0b59a5e1ffad5bbf38f9cc8bcdd5781c45a4b"
+    },
+    {
+      "path": "tools/rodin-native/modern-loaders.sh",
+      "sha256": "4368821d9026d8cace73b9c639ac184ff43071d883e3e4f1514aad951224b619"
     }
   ],
   "toolchains": {
@@ -119,7 +139,8 @@
       "urls": [
         "https://github.com/dolphin-emu/dolphin/tree/66e461847b41a53e2d8804d6672d61c356ea96af"
       ],
-      "notes": "Falta homebrew GX original e pin da cena/entrada; 1x, Vulkan primeiro. Não baixar ISOs comerciais."
+      "notes": "O alvo standalone 2612 não é o core libretro 2609.0.506 efetivamente carregado no Rodin. Nem carga GC/Wii nem backend validados.",
+      "native_preflight": "evidence/modern/receipt.json"
     },
     "ps2": {
       "state": "not-tested",
@@ -128,14 +149,16 @@
       "urls": [
         "https://github.com/jpd002/Play-/tree/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c"
       ],
-      "notes": "Falta verificar ALARM ARM64 e homebrew oficial/redistribuível; PCSX2 x86 não é equivalente ao Play! ARM64."
+      "notes": "ELF PS2 original fixado; Play! identificou API 1, mas a linha gráfica real bloqueou antes de um quadro. Não é prova de jogo, GPU ou FPS.",
+      "native_preflight": "evidence/modern/receipt.json"
     },
     "switch": {
       "state": "blocked",
       "urls": [
         "https://github.com/switchbrew/switch-examples/tree/669786898205b7beb25ff1731e72982e6d0397d3"
       ],
-      "notes": "Possível carga futura: homebrew libnx original. Sem conjunto runtime/ABI, assets e configuração validado. Sem ROM, firmware ou keys de terceiros."
+      "notes": "Possível carga futura: homebrew libnx original. Sem conjunto runtime/ABI, assets e configuração validado. Sem ROM, firmware ou keys de terceiros.",
+      "native_preflight": "evidence/modern/receipt.json"
     },
     "wine-d3d11": {
       "state": "not-tested",
@@ -149,7 +172,8 @@
         "box64": "585183f5d39a8d19a62ca65f8f7ac8d5acda6703",
         "fex": "89de358992ff7d14a789010f320d067866d9697d"
       },
-      "notes": "Sokol texcube zlib: compilar PE x86-64, fixar EXE/Wine/DXVK/Box64 ou FEX e validar o driver/cena; não mede um jogo comercial."
+      "notes": "ELF64 dinâmico e loader Wine x86-64 passaram no Rodin; o PE console não completou. Sem janela PE, D3D11 ou FPS.",
+      "native_preflight": "evidence/modern/receipt.json"
     },
     "wine-d3d12": {
       "state": "not-tested",
@@ -158,7 +182,8 @@
       "urls": [
         "https://github.com/HansKristian-Work/vkd3d-proton/tree/3b10bd7a7ec6a7347e616cf8bea59333afec2255/demos"
       ],
-      "notes": "Candidato: gears/triangle upstream, fixar build PE x86-64 e requisitos Vulkan reais; Wine/DXVK D3D11 e VKD3D D3D12 são testes diferentes."
+      "notes": "Candidato: gears/triangle upstream, fixar build PE x86-64 e requisitos Vulkan reais; Wine/DXVK D3D11 e VKD3D D3D12 são testes diferentes.",
+      "native_preflight": "evidence/modern/receipt.json"
     },
     "android-apk": {
       "state": "not-tested",

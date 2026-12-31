@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "target": {
+    "model": "Rodin MT6899",
+    "kernel": "6.6.166-android15-8-maybe-dirty-rodin-arch1",
+    "host_arch": "aarch64",
+    "graphics": "private Wayland; llvmpipe; no DRI/Mali nodes",
+    "physical_panel": false,
+    "cpu_quota_percent_one_cpu": 85,
+    "peak_sampled_soc_c": 52.151,
+    "peak_sampled_battery_c": 35.2
+  },
+  "results": {
+    "box64_dyn_elf64": {
+      "status": "PASS",
+      "guest_arch": "x86_64",
+      "dlopen_guest_so": true,
+      "stdout": "RODIN_W2_ELF64_DLOPEN_OK checksum=1961128199",
+      "exit_code": 44
+    },
+    "wine_x64_loader": {
+      "status": "PASS",
+      "stdout": "wine-11.23",
+      "exit_code": 0,
+      "engine": "Box64",
+      "ntdll_so_loaded": true
+    },
+    "wine_pe64_console": {
+      "status": "BLOCKED",
+      "expected_stdout": "RODIN_W2_PE64_OK",
+      "expected_exit_code": 46,
+      "observed_success_marker": false,
+      "last_try": "Wine bootstrap of partial disposable prefix exceeded 28 s scope; required system setup inputs missing. Earlier attempts returned 53."
+    },
+    "dolphin_core_abi": {
+      "status": "PASS",
+      "name": "dolphin-emu",
+      "core_version": "2609.0.506+255dd775a7",
+      "retro_api_version": 1,
+      "accepts": [
+        "elf",
+        "dol"
+      ],
+      "gameplay": "NOT_TESTED"
+    },
+    "play_core_abi": {
+      "status": "PASS",
+      "retro_api_version": 1,
+      "host": "RetroArch",
+      "retroarch_sha256": "10d298ded59c7ce5f88e17ed67e3b94b08bd59a5bd9dae97002dedd096f1f991"
+    },
+    "play_ps2_graphics": {
+      "status": "BLOCKED",
+      "retroarch_problem": "ALARM RetroArch gl backend built against OpenGL ES; signed Play! core requests desktop OpenGL core 3.2",
+      "dedicated_probe": "SDL Wayland negotiated desktop OpenGL 4.6 Core llvmpipe on Rodin; no validated game framebuffer. A CPU-witness-only diagnostic also exited 139, without marker. Cause unproven.",
+      "guest_sha256": "be5959ae2812fde745334646a497d1dfb6d3639ea97102384c9a84b0350b7ec6"
+    },
+    "fex_wine": {
+      "status": "NOT_TESTED"
+    },
+    "switch_homebrew": {
+      "status": "NOT_TESTED"
+    },
+    "dxvk_vkd3d": {
+      "status": "NOT_TESTED"
+    }
+  },
+  "sustained_game_fps": null,
+  "frametime_ms": null,
+  "gpu_performance": null,
+  "measurement_window": "No valid performance window on modern lanes",
+  "signed_alarm_packages": [
+    {
+      "package": "libretro-dolphin",
+      "version": "20261213.105303.g255dd775a7b3-1",
+      "filename": "libretro-dolphin-20261213.105303.g255dd775a7b3-1-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/libretro-dolphin-20261213.105303.g255dd775a7b3-1-aarch64.pkg.tar.xz",
+      "sha256": "7027fccfbe105d4acfcd800b3cb7e6783223f30b034d766922bb294030dc459b",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "package": "libretro-play",
+      "version": "20261204.190336.gc15873b58aea-1",
+      "filename": "libretro-play-20261204.190336.gc15873b58aea-1-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/libretro-play-20261204.190336.gc15873b58aea-1-aarch64.pkg.tar.xz",
+      "sha256": "949e97a9f6f1ff3639917ea2b680dd3afe69a0ad0a4bb298ed088f330f4ef9d0",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "MIT"
+    },
+    {
+      "package": "enet",
+      "version": "1.3.18-1",
+      "filename": "enet-1.3.18-1-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/enet-1.3.18-1-aarch64.pkg.tar.xz",
+      "sha256": "2854783acfb533fbaa5763fed59651986454bce970307f327246e5848b13e04f",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "custom"
+    },
+    {
+      "package": "libspng",
+      "version": "0.7.4-2",
+      "filename": "libspng-0.7.4-2-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/libspng-0.7.4-2-aarch64.pkg.tar.xz",
+      "sha256": "649d2983e1a9c98db8031762bbd2eb6430d0ccd20f7b1d6176a3ace2eb0266c7",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "BSD"
+    },
+    {
+      "package": "pugixml",
+      "version": "1.16-1",
+      "filename": "pugixml-1.16-1-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/pugixml-1.16-1-aarch64.pkg.tar.xz",
+      "sha256": "dc5562ca261b061942aba15b463223a492b4e3f53d427c63cf9583d46b5e2069",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "MIT"
+    },
+    {
+      "package": "sfml",
+      "version": "3.1.0-2",
+      "filename": "sfml-3.1.0-2-aarch64.pkg.tar.xz",
+      "url": "https://ca.us.mirror.archlinuxarm.org/aarch64/extra/sfml-3.1.0-2-aarch64.pkg.tar.xz",
+      "sha256": "6973b62bb3cdd823a28e7b0d08901cbb37084e78d817048f4a5213f4a5a751c7",
+      "signer": "68B3537F39A313B3E574D06777193F152BDBE6A6",
+      "license": "Zlib"
+    }
+  ],
+  "wine_package": {
+    "name": "wine-11.23-1-x86_64.pkg.tar.zst",
+    "sha256": "b75cfc69e706f19c2b32dbf85cd72c1e1ac1035d591a050601e4833e31b713ee",
+    "signer": "D2E95FEC015CF1F911AAAB0C3D4C5008BB5C8D29",
+    "guest_libgcc_sha256": "9b9ab52d09988d978e19870a1f333fc187debedf4eb119aa09ebb7fb882ceadf"
+  },
+  "box64": {
+    "sha256": "58e26dabbff224b34abcdd55418386fe54584c11d5e85d8a65d3827c0176e059",
+    "version": "0.4.5 4a7c358a7",
+    "fixture_repo": "Deivisan/UmbrielConfig",
+    "fixture_ref": "23d4f3934261f579f7eeb091079173d2b19f1ac6"
+  },
+  "fixture_sha256": {
+    "elf64": "7ce3414a58f781275e9096e4ac243a1cc2921d10a1c09932576c87e3408b09f5",
+    "lib64/librodin-fixture.so": "f1dd2fc3fdb9194e4fd19747af55014783a53126ac7b7e7b1ec9475c8ae81697",
+    "pe64-console.exe": "cfcad0abac68333f88f315ab1f6373c947f07d3e261864769bbd944204d4f996",
+    "pe64-gui.exe": "17d6673fee2547631222533b85503c592d550cc334fa37aebbcb3c42e6999bfc"
+  }
+}
