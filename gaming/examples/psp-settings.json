@@ -1,0 +1,15 @@
+{
+  "profile": "psp-ge-baseline-3x-capped",
+  "game": "rodin-ge-v1",
+  "cpu_core": "arm64-jit",
+  "psp_clock_mhz": 0,
+  "render_multiplier": 3,
+  "frameskip": 0,
+  "auto_frameskip": false,
+  "speed": "100-percent",
+  "texture_scaling": "off",
+  "postprocessing": "off",
+  "cheats": false,
+  "shader_cache": "warm",
+  "audio": "disabled"
+}

@@ -1,0 +1,4 @@
+engine=https://github.com/glmark2/glmark2/tree/42e3d8fe3aa88743ef90348138f643f7b04a9237
+scene=shading:shading=phong
+size=1280x720
+backend=opengles

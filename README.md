@@ -10,6 +10,7 @@ Mantido por Deivison Santana ([**@Deivisan**](https://github.com/Deivisan)). Tex
 
 | Pasta | Conteúdo | Data / condições |
 |---|---|---|
+| [`gaming/`](gaming/) | Bancada versionada PSP, gráficos e jogos: homebrew original, manifestos e comparação entre pilhas | 2026-12-31 · prova funcional de bancada, sem FPS físico |
 | [`apu-npu-investigation-2026-12-05/`](apu-npu-investigation-2026-12-05/) | Investigação completa da NPU/APU via NNAPI: hardware/drivers, runtime/SDK NeuroPilot, matriz de ops, compatibilidade de modelos, GGUF/llama.cpp, benchmarks NNAPI/MNN/ncnn + logs e fontes dos probes C | 2026-12-05 · kernel 6.6.144, Android 17 + chroot Arch |
 | [`hardware-audit-2026-12-07/`](hardware-audit-2026-12-07/) | Auditoria completa de hardware e IA: inventário medido (CPU/GPU/RAM/sistema), reverificação NNAPI e Vulkan, investigação Nemotron 3.5 ASR PT-BR e motores ASR alternativos, com evidências brutas | 2026-12-07 · kernel 6.6.163; carga de fundo alta (~15) declarada no relatório |
 | [`model-npu-study-2026-12-10/`](model-npu-study-2026-12-10/) | Estudo **sem inferência** (aparelho quente): seleção de modelos LiteRT/Whisper com estimativas ancoradas no baseline, blobs crDroid 13.2 (HyperOS OS3.0.304 → OS4.0.2), LiteRT Analytical aceitando MT6899 no compilador, formato correto p/ ASR na NPU, mapa open-source × fechado e inventário local de versões Neuron | 2026-12-10 · nenhuma medição nova; números marcados como MEDIDO/CARD/HIPÓTESE |

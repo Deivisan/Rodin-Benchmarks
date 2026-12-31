@@ -1,0 +1,176 @@
+{
+  "id": "rodin-gaming-v1",
+  "files": [
+    {
+      "path": "workloads/psp/EBOOT.PBP",
+      "sha256": "bf5c1a5aa29af1887f5f923dbaa02efc3c6df770443812364b67362d533ca6cc"
+    },
+    {
+      "path": "workloads/psp/main.c",
+      "sha256": "64dfabf3a60f413c223b5e95d0e61ac3a7f0aaf09b2c61f29a27310005ff589d"
+    },
+    {
+      "path": "workloads/psp/Makefile",
+      "sha256": "15f6174c232c81b4b32f88d3fec6f982acc7dc876dbbcfa7639519b672c0f11b"
+    },
+    {
+      "path": "workloads/native/vkmark-cube-v1.txt",
+      "sha256": "1bdf973d52fe3ded8171547441a2078a8f4dc923666eb8521b1bcfb89eab318d"
+    },
+    {
+      "path": "workloads/native/glmark2-shading-v1.txt",
+      "sha256": "89b18046c482fb91806c6224798eb047176d8e300a913e260f6602c7a0e399a0"
+    },
+    {
+      "path": "workloads/psp/rebuild.sh",
+      "sha256": "4d3f6549946a8846e123cf8d6c8f4ab61b153caf21efbcdef531976cbce57037"
+    },
+    {
+      "path": "examples/psp-settings.json",
+      "sha256": "bb92895b3e81f90ec45f0c67fc74e5d24764eec260a43f280c037021f9a2208e"
+    },
+    {
+      "path": "evidence/psp-ge-pc-wayland.png",
+      "sha256": "c4376f68505623e103fd21b13cd3df2c3ff45dc4633d33826079f19814663345"
+    }
+  ],
+  "toolchains": {
+    "pspdev": {
+      "ref": "v20261203",
+      "sdk_commit": "6958d673dc3f52e90c52e8f45ab079ec2941a04a",
+      "url": "https://github.com/pspdev/pspdev/releases/download/v20261203/pspdev-ubuntu-latest-x86_64.tar.gz",
+      "sha256": "31a0ce300f9d8551fb0687a6272459216015dbdfabc2ecbfddb1ac4ce1e7d6b0"
+    }
+  },
+  "lanes": {
+    "psp-ge": {
+      "warmup_s": 15,
+      "duration_s": 60,
+      "state": "runnable",
+      "engine_commit": "fa50bb1976065c4f8b1b47af227d367fe9771555",
+      "engine": "PPSSPP v1.20.4",
+      "urls": [
+        "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4"
+      ],
+      "workload_sha256": "bf5c1a5aa29af1887f5f923dbaa02efc3c6df770443812364b67362d533ca6cc",
+      "backends": [
+        "vulkan",
+        "opengl"
+      ],
+      "adapters": {
+        "android-native": "PPSSPP APK ARM64",
+        "termux": "PPSSPP build aarch64+bionic; não fornecido",
+        "arch-chroot": "PPSSPP aarch64+glibc + servidor Wayland",
+        "arch-native": "PPSSPP aarch64+glibc + Wayland"
+      }
+    },
+    "vkmark-cube": {
+      "warmup_s": 15,
+      "duration_s": 60,
+      "state": "runnable",
+      "engine": "vkmark 2025.01",
+      "engine_commit": "2bf2ca7f1623db7ad7840a4dd626444d11830815",
+      "workload_sha256": "1bdf973d52fe3ded8171547441a2078a8f4dc923666eb8521b1bcfb89eab318d",
+      "backends": [
+        "vulkan"
+      ],
+      "urls": [
+        "https://github.com/vkmark/vkmark/tree/2bf2ca7f1623db7ad7840a4dd626444d11830815"
+      ],
+      "adapters": {
+        "termux": "build bionic/WSI não validado",
+        "arch-chroot": "Wayland",
+        "arch-native": "Wayland",
+        "android-native": "sem APK oficial deste vkmark"
+      }
+    },
+    "glmark2-phong": {
+      "warmup_s": 15,
+      "duration_s": 60,
+      "state": "runnable",
+      "engine": "glmark2 2023.01",
+      "engine_commit": "42e3d8fe3aa88743ef90348138f643f7b04a9237",
+      "workload_sha256": "89b18046c482fb91806c6224798eb047176d8e300a913e260f6602c7a0e399a0",
+      "backends": [
+        "opengles"
+      ],
+      "urls": [
+        "https://github.com/glmark2/glmark2/tree/42e3d8fe3aa88743ef90348138f643f7b04a9237"
+      ],
+      "adapters": {
+        "termux": "build bionic/WSI não validado",
+        "arch-chroot": "Wayland GLES2",
+        "arch-native": "Wayland GLES2",
+        "android-native": "build Android do mesmo ref; APK não preparado"
+      }
+    },
+    "mgba-canary": {
+      "state": "smoke-only",
+      "workload_sha256": "c4f3471a7cfd26a850f0bd1e03c41c3fd9517b78abc16c3316831609726f4fe8",
+      "urls": [
+        "https://github.com/Deivisan/rodin-mobile-shell/tree/30fdc164272b828f0553531f8e11fe764d0b2e4f/visual-qa/emulacao"
+      ],
+      "notes": "mGBA/GBA RGB original MIT. Não usar como prova de desempenho."
+    },
+    "gamecube-wii": {
+      "state": "not-tested",
+      "engine": "Dolphin 2612",
+      "engine_commit": "66e461847b41a53e2d8804d6672d61c356ea96af",
+      "urls": [
+        "https://github.com/dolphin-emu/dolphin/tree/66e461847b41a53e2d8804d6672d61c356ea96af"
+      ],
+      "notes": "Falta homebrew GX original e pin da cena/entrada; 1x, Vulkan primeiro. Não baixar ISOs comerciais."
+    },
+    "ps2": {
+      "state": "not-tested",
+      "engine": "Play! upstream",
+      "engine_commit": "fcca0c4ad8dc6cbc4f182194a067247a9c564f7c",
+      "urls": [
+        "https://github.com/jpd002/Play-/tree/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c"
+      ],
+      "notes": "Falta verificar ALARM ARM64 e homebrew oficial/redistribuível; PCSX2 x86 não é equivalente ao Play! ARM64."
+    },
+    "switch": {
+      "state": "blocked",
+      "urls": [
+        "https://github.com/switchbrew/switch-examples/tree/669786898205b7beb25ff1731e72982e6d0397d3"
+      ],
+      "notes": "Possível carga futura: homebrew libnx original. Sem conjunto runtime/ABI, assets e configuração validado. Sem ROM, firmware ou keys de terceiros."
+    },
+    "wine-d3d11": {
+      "state": "not-tested",
+      "engine": "DXVK v2.7.1",
+      "engine_commit": "c3dd74be6baec53786d4e064a572185b70347a17",
+      "urls": [
+        "https://github.com/doitsujin/dxvk/tree/c3dd74be6baec53786d4e064a572185b70347a17",
+        "https://github.com/floooh/sokol-samples/blob/b10e4c64b962e26f73043b01fb15ecd8397c8387/d3d11/texcube-d3d11.c"
+      ],
+      "candidates": {
+        "box64": "585183f5d39a8d19a62ca65f8f7ac8d5acda6703",
+        "fex": "89de358992ff7d14a789010f320d067866d9697d"
+      },
+      "notes": "Sokol texcube zlib: compilar PE x86-64, fixar EXE/Wine/DXVK/Box64 ou FEX e validar o driver/cena; não mede um jogo comercial."
+    },
+    "wine-d3d12": {
+      "state": "not-tested",
+      "engine": "vkd3d-proton v3.0.1",
+      "engine_commit": "3b10bd7a7ec6a7347e616cf8bea59333afec2255",
+      "urls": [
+        "https://github.com/HansKristian-Work/vkd3d-proton/tree/3b10bd7a7ec6a7347e616cf8bea59333afec2255/demos"
+      ],
+      "notes": "Candidato: gears/triangle upstream, fixar build PE x86-64 e requisitos Vulkan reais; Wine/DXVK D3D11 e VKD3D D3D12 são testes diferentes."
+    },
+    "android-apk": {
+      "state": "not-tested",
+      "engine": "SuperTuxKart 1.5",
+      "engine_commit": "1fb491f507216c5d181ccd85f29ff08eca003827",
+      "urls": [
+        "https://github.com/supertuxkart/stk-code/releases/tag/1.5"
+      ],
+      "apk_sha256": "e1f2f49152abfb8f3ed0ced47981e84096758bff9758563aa3b917111a2a3cbd",
+      "replay_sha256": "0049a18428049c02dcfdb6e2944c7ba7196f2a0017f239d0305ed12fb15614df",
+      "notes": "Mesmo APK ARM64 oficial no Android e no Waydroid; benchmark interno replay black_forest. Validar sessão Waydroid e exportador antes de comparar.",
+      "adapter": "https://github.com/Deivisan/rodin-mobile-shell/blob/e547b2b97cb07d1b90a04066577e40c2f969b0b0/research/waydroid-stk-benchmark.md"
+    }
+  }
+}
